@@ -88,7 +88,9 @@ class SessionDetailController
 
   Future<void> refresh() async {
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => build());
+    final result = await AsyncValue.guard(() => build());
+    if (!ref.mounted) return;
+    state = result;
   }
 }
 
@@ -279,7 +281,9 @@ class SessionsController
     // Invalidate all cached session details
     ref.invalidate(sessionDetailControllerProvider);
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => _loadData(_siteId, page: 1));
+    final result = await AsyncValue.guard(() => _loadData(_siteId, page: 1));
+    if (!ref.mounted) return;
+    state = result;
   }
 }
 
