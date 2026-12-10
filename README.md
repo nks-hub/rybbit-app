@@ -224,13 +224,15 @@ Contributions are welcome! For major changes, please open an issue first.
 - 📧 **Email:** dev@nks-hub.cz
 - 🐛 **Bug reports:** [GitHub Issues](https://github.com/nks-hub/rybbit-app/issues)
 
-[![GitHub stars](https://img.shields.io/github/stars/nks-hub/rybbit-app?style=social)](https://github.com/nks-hub/rybbit-app/stargazers)
-
 ## License
 
 GNU General Public License v3.0 — see [LICENSE](LICENSE) for details.
 
 This is an unofficial community project. Rybbit is developed by [rybbit-io](https://github.com/rybbit-io/rybbit).
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nks-hub/rybbit-app&type=Date)](https://www.star-history.com/#nks-hub/rybbit-app&Date)
 
 ---
 
