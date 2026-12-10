@@ -232,7 +232,7 @@ This is an unofficial community project. Rybbit is developed by [rybbit-io](http
 
 ## Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=nks-hub/rybbit-app&type=Date)](https://www.star-history.com/#nks-hub/rybbit-app&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=nks-hub/rybbit-app&type=Date)](https://www.star-history.com/?repos=nks-hub%2Frybbit-app&type=date)
 
 ---
 
