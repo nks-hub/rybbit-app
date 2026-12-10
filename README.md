@@ -224,6 +224,8 @@ Contributions are welcome! For major changes, please open an issue first.
 - 📧 **Email:** dev@nks-hub.cz
 - 🐛 **Bug reports:** [GitHub Issues](https://github.com/nks-hub/rybbit-app/issues)
 
+[![GitHub stars](https://img.shields.io/github/stars/nks-hub/rybbit-app?style=social)](https://github.com/nks-hub/rybbit-app/stargazers)
+
 ## License
 
 GNU General Public License v3.0 — see [LICENSE](LICENSE) for details.
