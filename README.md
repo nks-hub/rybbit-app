@@ -2,7 +2,7 @@
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-com.nkshub.rybbit__unofficial-414141?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.nkshub.rybbit_unofficial)
 [![Flutter](https://img.shields.io/badge/Flutter-3.38+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Android](https://img.shields.io/badge/Android-5.0+-3DDC84?logo=android&logoColor=white)](#compatibility)
+[![Android](https://img.shields.io/badge/Android-7.0+-3DDC84?logo=android&logoColor=white)](#compatibility)
 [![iOS](https://img.shields.io/badge/iOS-13+-000000?logo=apple&logoColor=white)](#compatibility)
 [![Languages](https://img.shields.io/badge/languages-11-ff6b6b)](#supported-languages)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -52,7 +52,7 @@
 
 **Google Play:** [com.nkshub.rybbit_unofficial](https://play.google.com/store/apps/details?id=com.nkshub.rybbit_unofficial), released to production in 177 countries. A release goes live once Google finishes reviewing it, so a freshly submitted version can take a day or two to show up on the listing.
 
-**From source:** Android 5.0+ and iOS 13+. iOS has no store build, so it has to be built and signed locally.
+**From source:** Android 7.0+ and iOS 13+. iOS has no store build, so it has to be built and signed locally.
 
 ```bash
 git clone https://github.com/nks-hub/rybbit-app.git
@@ -174,7 +174,7 @@ Each feature follows: `data/` (API) → `application/` (state) → `presentation
 
 | Platform | Minimum |
 |----------|---------|
-| Android | API 21 (5.0 Lollipop) |
+| Android | API 24 (7.0 Nougat) |
 | iOS | 13.0 |
 | Backend | Rybbit v1.0+ |
 
