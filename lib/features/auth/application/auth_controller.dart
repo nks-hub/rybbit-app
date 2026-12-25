@@ -5,7 +5,10 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/network/cache_interceptor.dart';
 import '../../../core/network/dio_provider.dart';
+import '../../../core/state/current_site_provider.dart';
+import '../../../core/state/filter_controller.dart';
 import '../../../core/storage/storage_service.dart';
+import '../../dashboard/application/sites_controller.dart';
 import '../../metrics/application/optional_dimensions.dart';
 import '../data/auth_repository.dart';
 import '../../../shared/models/user.dart';
@@ -107,6 +110,7 @@ class AuthController extends Notifier<AuthState> {
       // Session cookie is automatically persisted by PersistCookieJar
       final userMap = result['user'] as Map<String, dynamic>? ?? result;
 
+      _forgetPreviousAccount();
       state = AuthState(
         status: AuthStatus.authenticated,
         user: User.fromJson(userMap),
@@ -172,6 +176,7 @@ class AuthController extends Notifier<AuthState> {
       await storage.saveSetting(
           'auth_timestamp', DateTime.now().millisecondsSinceEpoch);
 
+      _forgetPreviousAccount();
       state = AuthState(
         status: AuthStatus.authenticated,
         user: User.fromJson(userMap),
@@ -283,6 +288,16 @@ class AuthController extends Notifier<AuthState> {
       Uri.tryParse(serverUrl)?.host.endsWith('rybbit.io') ?? false
           ? 'cloud'
           : 'self_hosted';
+
+  /// Drops what the last sign-in left in memory and in settings. Site ids
+  /// repeat between servers, so the kept site would open somebody else's
+  /// data and apply filters that match nothing there.
+  void _forgetPreviousAccount() {
+    ref.invalidate(sitesControllerProvider);
+    ref.read(currentSiteIdProvider.notifier).set(null);
+    ref.read(currentSiteDomainProvider.notifier).set(null);
+    ref.read(filterControllerProvider.notifier).clearFilters();
+  }
 
   Future<void> _clearAuth() async {
     final storage = ref.read(storageServiceProvider);

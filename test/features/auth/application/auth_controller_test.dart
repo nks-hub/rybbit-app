@@ -5,10 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:rybbit_unofficial/core/network/cache_interceptor.dart';
 import 'package:rybbit_unofficial/core/network/dio_provider.dart';
+import 'package:rybbit_unofficial/core/state/current_site_provider.dart';
+import 'package:rybbit_unofficial/core/state/filter_controller.dart';
 import 'package:rybbit_unofficial/core/storage/storage_service.dart';
 import 'package:rybbit_unofficial/features/auth/application/auth_controller.dart';
 import 'package:rybbit_unofficial/features/auth/data/auth_repository.dart';
+import 'package:rybbit_unofficial/features/dashboard/application/sites_controller.dart';
+import 'package:rybbit_unofficial/features/dashboard/data/sites_repository.dart';
 import 'package:rybbit_unofficial/features/metrics/application/optional_dimensions.dart';
+import 'package:rybbit_unofficial/shared/models/filter.dart';
 
 import '../../../mocks/counting_adapter.dart';
 import '../../../mocks/mock_storage_service.dart';
@@ -18,6 +23,24 @@ import '../../../mocks/mock_storage_service.dart';
 // ---------------------------------------------------------------------------
 
 class MockAuthRepository extends Mock implements AuthRepository {}
+
+/// A server whose only organization has one site, on [domain].
+class _SitesOf extends SitesRepository {
+  _SitesOf(this.domain) : super(Dio());
+
+  String domain;
+
+  @override
+  Future<List<Map<String, dynamic>>> getOrganizations() async => [
+        {
+          'id': 'org',
+          'name': 'Org',
+          'sites': [
+            {'id': 1, 'siteId': 1, 'name': domain, 'domain': domain},
+          ],
+        },
+      ];
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -474,6 +497,51 @@ void main() {
       await container.read(authControllerProvider.notifier).logout();
 
       expect(container.read(missingDimensionsProvider), isEmpty);
+    });
+  });
+
+  group('AuthController.login after another account', () {
+    setUp(() {
+      when(() => mockRepo.login(any(), any())).thenAnswer(
+        (_) async => {'user': <String, dynamic>{'id': '2', 'email': 'b@c.com'}},
+      );
+    });
+
+    Future<void> signInElsewhere() => container
+        .read(authControllerProvider.notifier)
+        .login('https://other.example.com', 'b@c.com', 'pw');
+
+    test('the site list is loaded again from the new server', () async {
+      final sites = _SitesOf('first.example');
+      container = ProviderContainer(overrides: [
+        authRepositoryProvider.overrideWithValue(mockRepo),
+        storageServiceProvider.overrideWithValue(mockStorage),
+        sitesRepositoryProvider.overrideWithValue(sites),
+      ]);
+      await container.read(sitesControllerProvider.future);
+
+      sites.domain = 'second.example';
+      await signInElsewhere();
+
+      final loaded = await container.read(sitesControllerProvider.future);
+      expect(loaded.sites.single.domain, 'second.example');
+    });
+
+    test('the selected site and its filters are forgotten', () async {
+      container = _makeContainer(mockRepo, mockStorage);
+      container.read(currentSiteIdProvider.notifier).set('1');
+      container.read(currentSiteDomainProvider.notifier).set('first.example');
+      container.read(filterControllerProvider.notifier).addFilter(const Filter(
+            parameter: FilterParameter.appVersion,
+            type: FilterType.equals,
+            value: ['1.0.4'],
+          ));
+
+      await signInElsewhere();
+
+      expect(container.read(currentSiteIdProvider), isNull);
+      expect(container.read(currentSiteDomainProvider), isNull);
+      expect(container.read(filterControllerProvider), isEmpty);
     });
   });
 
