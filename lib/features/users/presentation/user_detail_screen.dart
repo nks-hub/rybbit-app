@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/state/current_site_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -39,6 +40,12 @@ String _getDisplayName(UserDetail detail) {
   return detail.userId.length > 24
       ? '${detail.userId.substring(0, 24)}...'
       : detail.userId;
+}
+
+String _lastSeen(String serverTime, String locale) {
+  final time = parseServerTime(serverTime);
+  if (time == null) return serverTime;
+  return DateFormat.yMMMd(locale).add_Hm().format(time);
 }
 
 class UserDetailScreen extends ConsumerWidget {
@@ -182,7 +189,8 @@ class UserDetailScreen extends ConsumerWidget {
                                   color: theme.textTheme.bodySmall?.color),
                               const SizedBox(width: 6),
                               Text(
-                                l10n.lastSeenPrefix(detail.lastSeen!),
+                                l10n.lastSeenPrefix(
+                                    _lastSeen(detail.lastSeen!, l10n.localeName)),
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
