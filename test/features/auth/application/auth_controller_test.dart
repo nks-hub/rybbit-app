@@ -1,11 +1,15 @@
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:rybbit_unofficial/core/network/cache_interceptor.dart';
+import 'package:rybbit_unofficial/core/network/dio_provider.dart';
 import 'package:rybbit_unofficial/core/storage/storage_service.dart';
 import 'package:rybbit_unofficial/features/auth/application/auth_controller.dart';
 import 'package:rybbit_unofficial/features/auth/data/auth_repository.dart';
 
+import '../../../mocks/counting_adapter.dart';
 import '../../../mocks/mock_storage_service.dart';
 
 // ---------------------------------------------------------------------------
@@ -419,6 +423,42 @@ void main() {
       await container.read(authControllerProvider.notifier).logout();
 
       verify(() => mockStorage.deleteSetting('auth_timestamp')).called(1);
+    });
+
+    test('a failed sign-out request still deletes the session cookie',
+        () async {
+      final jar = CookieJar();
+      final server = Uri.parse('https://example.com/api/auth/get-session');
+      await jar.saveFromResponse(
+          server, [Cookie('better-auth.session_token', 'abc')]);
+      container = ProviderContainer(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(mockRepo),
+          storageServiceProvider.overrideWithValue(mockStorage),
+          cookieJarProvider.overrideWithValue(jar),
+        ],
+      );
+      when(() => mockRepo.logout()).thenThrow(Exception('offline'));
+
+      await container.read(authControllerProvider.notifier).logout();
+
+      expect(await jar.loadForRequest(server), isEmpty);
+    });
+
+    test('a failed sign-out request still drops the cached responses',
+        () async {
+      container = _makeContainer(mockRepo, mockStorage);
+      final adapter = CountingAdapter();
+      final dio = Dio(BaseOptions(baseUrl: 'https://example.com'))
+        ..httpClientAdapter = adapter
+        ..interceptors.add(container.read(cacheInterceptorProvider));
+      await dio.get<dynamic>('/api/organizations');
+      when(() => mockRepo.logout()).thenThrow(Exception('offline'));
+
+      await container.read(authControllerProvider.notifier).logout();
+      await dio.get<dynamic>('/api/organizations');
+
+      expect(adapter.gets, 2);
     });
   });
 

@@ -1,9 +1,8 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rybbit_unofficial/core/network/cache_interceptor.dart';
+
+import '../../mocks/counting_adapter.dart';
 
 // Minimal handler that records resolve/next calls.
 class _TrackingHandler extends ResponseInterceptorHandler {
@@ -51,30 +50,6 @@ Response<T> _response<T>(T data, RequestOptions options, {int statusCode = 200})
     statusCode: statusCode,
     requestOptions: options,
   );
-}
-
-/// Answers every GET with the number of GETs seen so far.
-class _CountingAdapter implements HttpClientAdapter {
-  int gets = 0;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    if (options.method == 'GET') gets++;
-    return ResponseBody.fromString(
-      jsonEncode({'gets': gets}),
-      200,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
 }
 
 void main() {
@@ -203,7 +178,7 @@ void main() {
     });
 
     test('a GET repeated after a DELETE reaches the server again', () async {
-      final adapter = _CountingAdapter();
+      final adapter = CountingAdapter();
       final dio = Dio(BaseOptions(baseUrl: 'https://rybbit.example.com'))
         ..httpClientAdapter = adapter
         ..interceptors.add(interceptor);
