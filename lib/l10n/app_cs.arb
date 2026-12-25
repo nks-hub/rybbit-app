@@ -78,7 +78,7 @@
   "funnels": "Trychtýře",
   "replay": "Přehrávání",
   "config": "Nastavení",
-  "usersOnline": "{count} uživatelů online",
+  "usersOnline": "{count, plural, one{{count} uživatel online} few{{count} uživatelé online} other{{count} uživatelů online}}",
   "@usersOnline": {
     "placeholders": {
       "count": {
@@ -99,8 +99,8 @@
   "failedToLoadErrors": "Nepodařilo se načíst chyby",
   "noErrorsFound": "Žádné chyby nenalezeny",
   "everythingLooksGood": "Vše vypadá v pořádku!",
-  "occurrences": "výskytů",
-  "sessionsAffected": "dotčených relací",
+  "occurrences": "{count, plural, one{{formattedCount} výskyt} few{{formattedCount} výskyty} other{{formattedCount} výskytů}}",
+  "sessionsAffected": "{count, plural, one{{count} dotčená relace} few{{count} dotčené relace} other{{count} dotčených relací}}",
   "failedToLoadEventsWithError": "Nepodařilo se načíst události: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -219,7 +219,7 @@
       }
     }
   },
-  "nPages": "{count} stránek",
+  "nPages": "{count, plural, one{{count} stránka} few{{count} stránky} other{{count} stránek}}",
   "@nPages": {
     "placeholders": {
       "count": {
@@ -258,15 +258,18 @@
   "loadingMoreUsers": "Načítání dalších uživatelů",
   "lastSeen": "Naposledy viděn",
   "firstSeen": "Poprvé viděn",
-  "nUsers": "{count} uživatelů",
+  "nUsers": "{count, plural, one{{formattedCount} uživatel} few{{formattedCount} uživatelé} other{{formattedCount} uživatelů}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
   },
-  "nSessions": "{count, plural, one{1 relace} few{{count} relace} other{{count} relací}}",
+  "nSessions": "{count, plural, one{{count} relace} few{{count} relace} other{{count} relací}}",
   "@nSessions": {
     "placeholders": {
       "count": {
@@ -395,7 +398,7 @@
   "dataNotFound": "Data nenalezena.",
   "serverError": "Chyba serveru. Zkuste to prosím později.",
   "failedToLoadGeneric": "Nepodařilo se načíst data. Zkuste to prosím znovu.",
-  "chartDataPoints": "Graf s {count} datovými body",
+  "chartDataPoints": "{count, plural, one{Graf s {count} datovým bodem} few{Graf s {count} datovými body} other{Graf s {count} datovými body}}",
   "@chartDataPoints": {
     "placeholders": {
       "count": {
@@ -457,7 +460,7 @@
   "noReplayEvents": "Žádné události záznamu",
   "totalEvents": "Celkem událostí",
   "userActionsLabel": "Akce uživatele",
-  "eventTimelineActions": "Časová osa událostí ({count} akcí)",
+  "eventTimelineActions": "{count, plural, one{Časová osa událostí ({count} akce)} few{Časová osa událostí ({count} akce)} other{Časová osa událostí ({count} akcí)}}",
   "@eventTimelineActions": {
     "placeholders": {
       "count": {
@@ -539,10 +542,13 @@
   "journeySteps": "Kroky",
   "failedToLoadJourneys": "Nepodařilo se načíst cesty",
   "noJourneysFound": "Žádné cesty nenalezeny",
-  "journeySessions": "{count} relací",
+  "journeySessions": "{count, plural, one{{formattedCount} relace} few{{formattedCount} relace} other{{formattedCount} relací}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "Nepodařilo se načíst vlastnosti uživatelů",
   "noUserTraits": "Žádné vlastnosti nenalezeny",
   "noUserTraitsHint": "Vlastnosti se zobrazí po identifikaci uživatelů s vlastními atributy",
-  "traitUsersCount": "{count} uživatelů",
+  "traitUsersCount": "{count, plural, one{{formattedCount} uživatel} few{{formattedCount} uživatelé} other{{formattedCount} uživatelů}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -608,7 +617,7 @@
   "asnDomain": "ASN doména",
   "utmMedium": "UTM Médium",
   "utmCampaign": "UTM Kampaň",
-  "nMoreItems": "+{count} dalších",
+  "nMoreItems": "{count, plural, one{+{count} další} few{+{count} další} other{+{count} dalších}}",
   "@nMoreItems": {
     "placeholders": {
       "count": {
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} relací ({percentage} %)",
+  "sessionsWithPercentage": "{count, plural, one{{formattedCount} relace ({percentage} %)} few{{formattedCount} relace ({percentage} %)} other{{formattedCount} relací ({percentage} %)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

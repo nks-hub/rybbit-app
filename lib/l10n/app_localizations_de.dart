@@ -219,7 +219,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String usersOnline(int count) {
-    return '$count Benutzer online';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Benutzer online',
+      one: '$count Benutzer online',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -264,10 +270,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get everythingLooksGood => 'Alles sieht gut aus!';
 
   @override
-  String get occurrences => 'Vorkommnisse';
+  String occurrences(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount Vorkommnisse',
+      one: '$formattedCount Vorkommnis',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get sessionsAffected => 'betroffene Sitzungen';
+  String sessionsAffected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count betroffene Sitzungen',
+      one: '$count betroffene Sitzung',
+    );
+    return '$_temp0';
+  }
 
   @override
   String failedToLoadEventsWithError(String error) {
@@ -456,7 +478,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String nPages(int count) {
-    return '$count Seiten';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Seiten',
+      one: '$count Seite',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -536,13 +564,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get firstSeen => 'Zuerst gesehen';
 
   @override
-  String nUsers(String count) {
-    return '$count Benutzer';
+  String nUsers(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount Benutzer',
+      one: '$formattedCount Benutzer',
+    );
+    return '$_temp0';
   }
 
   @override
   String nSessions(int count) {
-    return '$count Sitzungen';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sitzungen',
+      one: '$count Sitzung',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -886,7 +926,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String chartDataPoints(int count) {
-    return 'Diagramm mit $count Datenpunkten';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Diagramm mit $count Datenpunkten',
+      one: 'Diagramm mit $count Datenpunkt',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -978,7 +1024,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String eventTimelineActions(int count) {
-    return 'Ereignis-Zeitleiste ($count Aktionen)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ereignis-Zeitleiste ($count Aktionen)',
+      one: 'Ereignis-Zeitleiste ($count Aktion)',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1121,8 +1173,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noJourneysFound => 'Keine Nutzerpfade gefunden';
 
   @override
-  String journeySessions(String count) {
-    return '$count Sitzungen';
+  String journeySessions(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount Sitzungen',
+      one: '$formattedCount Sitzung',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1161,8 +1219,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Merkmale erscheinen, wenn Benutzer mit benutzerdefinierten Eigenschaften identifiziert werden';
 
   @override
-  String traitUsersCount(String count) {
-    return '$count Benutzer';
+  String traitUsersCount(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount Benutzer',
+      one: '$formattedCount Benutzer',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1259,8 +1323,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String sessionsWithPercentage(String count, String percentage) {
-    return '$count Sitzungen ($percentage%)';
+  String sessionsWithPercentage(
+    int count,
+    String formattedCount,
+    String percentage,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount Sitzungen ($percentage%)',
+      one: '$formattedCount Sitzung ($percentage%)',
+    );
+    return '$_temp0';
   }
 
   @override

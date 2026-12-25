@@ -211,7 +211,8 @@ class _JourneyCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    l10n.journeySessions(formatNumber(journey.count)),
+                    l10n.journeySessions(
+                        journey.count, formatNumber(journey.count)),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

@@ -216,7 +216,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String usersOnline(int count) {
-    return '$count uživatelů online';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uživatelů online',
+      few: '$count uživatelé online',
+      one: '$count uživatel online',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -261,10 +268,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get everythingLooksGood => 'Vše vypadá v pořádku!';
 
   @override
-  String get occurrences => 'výskytů';
+  String occurrences(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount výskytů',
+      few: '$formattedCount výskyty',
+      one: '$formattedCount výskyt',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get sessionsAffected => 'dotčených relací';
+  String sessionsAffected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dotčených relací',
+      few: '$count dotčené relace',
+      one: '$count dotčená relace',
+    );
+    return '$_temp0';
+  }
 
   @override
   String failedToLoadEventsWithError(String error) {
@@ -453,7 +478,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String nPages(int count) {
-    return '$count stránek';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stránek',
+      few: '$count stránky',
+      one: '$count stránka',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -532,8 +564,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get firstSeen => 'Poprvé viděn';
 
   @override
-  String nUsers(String count) {
-    return '$count uživatelů';
+  String nUsers(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount uživatelů',
+      few: '$formattedCount uživatelé',
+      one: '$formattedCount uživatel',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -543,7 +582,7 @@ class AppLocalizationsCs extends AppLocalizations {
       locale: localeName,
       other: '$count relací',
       few: '$count relace',
-      one: '1 relace',
+      one: '$count relace',
     );
     return '$_temp0';
   }
@@ -884,7 +923,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String chartDataPoints(int count) {
-    return 'Graf s $count datovými body';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Graf s $count datovými body',
+      few: 'Graf s $count datovými body',
+      one: 'Graf s $count datovým bodem',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -976,7 +1022,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String eventTimelineActions(int count) {
-    return 'Časová osa událostí ($count akcí)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Časová osa událostí ($count akcí)',
+      few: 'Časová osa událostí ($count akce)',
+      one: 'Časová osa událostí ($count akce)',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1117,8 +1170,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get noJourneysFound => 'Žádné cesty nenalezeny';
 
   @override
-  String journeySessions(String count) {
-    return '$count relací';
+  String journeySessions(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount relací',
+      few: '$formattedCount relace',
+      one: '$formattedCount relace',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1157,8 +1217,15 @@ class AppLocalizationsCs extends AppLocalizations {
       'Vlastnosti se zobrazí po identifikaci uživatelů s vlastními atributy';
 
   @override
-  String traitUsersCount(String count) {
-    return '$count uživatelů';
+  String traitUsersCount(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount uživatelů',
+      few: '$formattedCount uživatelé',
+      one: '$formattedCount uživatel',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1251,12 +1318,30 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String nMoreItems(int count) {
-    return '+$count dalších';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count dalších',
+      few: '+$count další',
+      one: '+$count další',
+    );
+    return '$_temp0';
   }
 
   @override
-  String sessionsWithPercentage(String count, String percentage) {
-    return '$count relací ($percentage %)';
+  String sessionsWithPercentage(
+    int count,
+    String formattedCount,
+    String percentage,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount relací ($percentage %)',
+      few: '$formattedCount relace ($percentage %)',
+      one: '$formattedCount relace ($percentage %)',
+    );
+    return '$_temp0';
   }
 
   @override

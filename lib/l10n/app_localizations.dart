@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @usersOnline.
   ///
   /// In en, this message translates to:
-  /// **'{count} users online'**
+  /// **'{count, plural, one{{count} user online} other{{count} users online}}'**
   String usersOnline(int count);
 
   /// No description provided for @events.
@@ -581,14 +581,14 @@ abstract class AppLocalizations {
   /// No description provided for @occurrences.
   ///
   /// In en, this message translates to:
-  /// **'occurrences'**
-  String get occurrences;
+  /// **'{count, plural, one{{formattedCount} occurrence} other{{formattedCount} occurrences}}'**
+  String occurrences(int count, String formattedCount);
 
   /// No description provided for @sessionsAffected.
   ///
   /// In en, this message translates to:
-  /// **'sessions affected'**
-  String get sessionsAffected;
+  /// **'{count, plural, one{{count} session affected} other{{count} sessions affected}}'**
+  String sessionsAffected(int count);
 
   /// No description provided for @failedToLoadEventsWithError.
   ///
@@ -923,7 +923,7 @@ abstract class AppLocalizations {
   /// No description provided for @nPages.
   ///
   /// In en, this message translates to:
-  /// **'{count} pages'**
+  /// **'{count, plural, one{{count} page} other{{count} pages}}'**
   String nPages(int count);
 
   /// No description provided for @sessionReplays.
@@ -1073,13 +1073,13 @@ abstract class AppLocalizations {
   /// No description provided for @nUsers.
   ///
   /// In en, this message translates to:
-  /// **'{count} users'**
-  String nUsers(String count);
+  /// **'{count, plural, one{{formattedCount} user} other{{formattedCount} users}}'**
+  String nUsers(int count, String formattedCount);
 
   /// No description provided for @nSessions.
   ///
   /// In en, this message translates to:
-  /// **'{count} sessions'**
+  /// **'{count, plural, one{{count} session} other{{count} sessions}}'**
   String nSessions(int count);
 
   /// No description provided for @lastPrefix.
@@ -1727,7 +1727,7 @@ abstract class AppLocalizations {
   /// No description provided for @chartDataPoints.
   ///
   /// In en, this message translates to:
-  /// **'Chart with {count} data points'**
+  /// **'{count, plural, one{Chart with {count} data point} other{Chart with {count} data points}}'**
   String chartDataPoints(int count);
 
   /// No description provided for @previousPrefix.
@@ -1889,7 +1889,7 @@ abstract class AppLocalizations {
   /// No description provided for @eventTimelineActions.
   ///
   /// In en, this message translates to:
-  /// **'Event Timeline ({count} actions)'**
+  /// **'{count, plural, one{Event Timeline ({count} action)} other{Event Timeline ({count} actions)}}'**
   String eventTimelineActions(int count);
 
   /// No description provided for @eventLog.
@@ -2153,8 +2153,8 @@ abstract class AppLocalizations {
   /// No description provided for @journeySessions.
   ///
   /// In en, this message translates to:
-  /// **'{count} sessions'**
-  String journeySessions(String count);
+  /// **'{count, plural, one{{formattedCount} session} other{{formattedCount} sessions}}'**
+  String journeySessions(int count, String formattedCount);
 
   /// No description provided for @locations.
   ///
@@ -2225,8 +2225,8 @@ abstract class AppLocalizations {
   /// No description provided for @traitUsersCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} users'**
-  String traitUsersCount(String count);
+  /// **'{count, plural, one{{formattedCount} user} other{{formattedCount} users}}'**
+  String traitUsersCount(int count, String formattedCount);
 
   /// No description provided for @dashboard.
   ///
@@ -2405,8 +2405,12 @@ abstract class AppLocalizations {
   /// No description provided for @sessionsWithPercentage.
   ///
   /// In en, this message translates to:
-  /// **'{count} sessions ({percentage}%)'**
-  String sessionsWithPercentage(String count, String percentage);
+  /// **'{count, plural, one{{formattedCount} session ({percentage}%)} other{{formattedCount} sessions ({percentage}%)}}'**
+  String sessionsWithPercentage(
+    int count,
+    String formattedCount,
+    String percentage,
+  );
 
   /// No description provided for @errorGeneric.
   ///

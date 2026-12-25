@@ -78,7 +78,7 @@
   "funnels": "Trichter",
   "replay": "Wiedergabe",
   "config": "Konfiguration",
-  "usersOnline": "{count} Benutzer online",
+  "usersOnline": "{count, plural, one{{count} Benutzer online} other{{count} Benutzer online}}",
   "@usersOnline": {
     "placeholders": {
       "count": {
@@ -99,8 +99,8 @@
   "failedToLoadErrors": "Fehler konnten nicht geladen werden",
   "noErrorsFound": "Keine Fehler gefunden",
   "everythingLooksGood": "Alles sieht gut aus!",
-  "occurrences": "Vorkommnisse",
-  "sessionsAffected": "betroffene Sitzungen",
+  "occurrences": "{count, plural, one{{formattedCount} Vorkommnis} other{{formattedCount} Vorkommnisse}}",
+  "sessionsAffected": "{count, plural, one{{count} betroffene Sitzung} other{{count} betroffene Sitzungen}}",
   "failedToLoadEventsWithError": "Fehler beim Laden der Ereignisse: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -219,7 +219,7 @@
       }
     }
   },
-  "nPages": "{count} Seiten",
+  "nPages": "{count, plural, one{{count} Seite} other{{count} Seiten}}",
   "@nPages": {
     "placeholders": {
       "count": {
@@ -370,7 +370,7 @@
   "dataNotFound": "Daten nicht gefunden.",
   "serverError": "Serverfehler. Bitte versuchen Sie es später erneut.",
   "failedToLoadGeneric": "Daten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
-  "chartDataPoints": "Diagramm mit {count} Datenpunkten",
+  "chartDataPoints": "{count, plural, one{Diagramm mit {count} Datenpunkt} other{Diagramm mit {count} Datenpunkten}}",
   "@chartDataPoints": {
     "placeholders": {
       "count": {
@@ -397,15 +397,18 @@
   "loadingContent": "Inhalt wird geladen",
   "language": "Sprache",
   "selectLanguage": "Sprache auswählen",
-  "nUsers": "{count} Benutzer",
+  "nUsers": "{count, plural, one{{formattedCount} Benutzer} other{{formattedCount} Benutzer}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
   },
-  "nSessions": "{count} Sitzungen",
+  "nSessions": "{count, plural, one{{count} Sitzung} other{{count} Sitzungen}}",
   "@nSessions": {
     "placeholders": {
       "count": {
@@ -457,7 +460,7 @@
   "noReplayEvents": "Keine Replay-Ereignisse",
   "totalEvents": "Ereignisse gesamt",
   "userActionsLabel": "Benutzeraktionen",
-  "eventTimelineActions": "Ereignis-Zeitleiste ({count} Aktionen)",
+  "eventTimelineActions": "{count, plural, one{Ereignis-Zeitleiste ({count} Aktion)} other{Ereignis-Zeitleiste ({count} Aktionen)}}",
   "@eventTimelineActions": {
     "placeholders": {
       "count": {
@@ -539,10 +542,13 @@
   "journeySteps": "Schritte",
   "failedToLoadJourneys": "Nutzerpfade konnten nicht geladen werden",
   "noJourneysFound": "Keine Nutzerpfade gefunden",
-  "journeySessions": "{count} Sitzungen",
+  "journeySessions": "{count, plural, one{{formattedCount} Sitzung} other{{formattedCount} Sitzungen}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "Benutzermerkmale konnten nicht geladen werden",
   "noUserTraits": "Keine Benutzermerkmale gefunden",
   "noUserTraitsHint": "Merkmale erscheinen, wenn Benutzer mit benutzerdefinierten Eigenschaften identifiziert werden",
-  "traitUsersCount": "{count} Benutzer",
+  "traitUsersCount": "{count, plural, one{{formattedCount} Benutzer} other{{formattedCount} Benutzer}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} Sitzungen ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, one{{formattedCount} Sitzung ({percentage}%)} other{{formattedCount} Sitzungen ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

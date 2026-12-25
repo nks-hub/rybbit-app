@@ -254,10 +254,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get everythingLooksGood => '모든 것이 정상입니다!';
 
   @override
-  String get occurrences => '발생 횟수';
+  String occurrences(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount 발생 횟수',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get sessionsAffected => '영향받은 세션';
+  String sessionsAffected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 영향받은 세션',
+    );
+    return '$_temp0';
+  }
 
   @override
   String failedToLoadEventsWithError(String error) {
@@ -522,8 +536,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstSeen => '첫 방문';
 
   @override
-  String nUsers(String count) {
-    return '$count명의 사용자';
+  String nUsers(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount명의 사용자',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1097,8 +1116,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noJourneysFound => '사용자 경로가 없습니다';
 
   @override
-  String journeySessions(String count) {
-    return '$count 세션';
+  String journeySessions(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount 세션',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1135,8 +1159,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noUserTraitsHint => '사용자가 사용자 정의 속성으로 식별되면 표시됩니다';
 
   @override
-  String traitUsersCount(String count) {
-    return '$count명 사용자';
+  String traitUsersCount(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount명 사용자',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1233,8 +1262,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String sessionsWithPercentage(String count, String percentage) {
-    return '$count 세션 ($percentage%)';
+  String sessionsWithPercentage(
+    int count,
+    String formattedCount,
+    String percentage,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount 세션 ($percentage%)',
+    );
+    return '$_temp0';
   }
 
   @override

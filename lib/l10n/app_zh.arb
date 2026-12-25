@@ -99,8 +99,8 @@
   "failedToLoadErrors": "加载错误失败",
   "noErrorsFound": "未发现错误",
   "everythingLooksGood": "一切正常！",
-  "occurrences": "发生次数",
-  "sessionsAffected": "受影响的会话",
+  "occurrences": "{count, plural, other{{formattedCount} 发生次数}}",
+  "sessionsAffected": "{count, plural, other{{count} 受影响的会话}}",
   "failedToLoadEventsWithError": "加载事件失败：{error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -397,10 +397,13 @@
   "loadingContent": "正在加载内容",
   "language": "语言",
   "selectLanguage": "选择语言",
-  "nUsers": "{count} 位用户",
+  "nUsers": "{count, plural, other{{formattedCount} 位用户}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -539,10 +542,13 @@
   "journeySteps": "步骤",
   "failedToLoadJourneys": "加载用户路径失败",
   "noJourneysFound": "未找到用户路径",
-  "journeySessions": "{count}个会话",
+  "journeySessions": "{count, plural, other{{formattedCount}个会话}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "加载用户特征失败",
   "noUserTraits": "未找到用户特征",
   "noUserTraitsHint": "当用户使用自定义属性标识时将显示特征",
-  "traitUsersCount": "{count}个用户",
+  "traitUsersCount": "{count, plural, other{{formattedCount}个用户}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count}个会话 ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, other{{formattedCount}个会话 ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

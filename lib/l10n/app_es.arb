@@ -78,7 +78,7 @@
   "funnels": "Embudos",
   "replay": "Reproducción",
   "config": "Configuración",
-  "usersOnline": "{count} usuarios en línea",
+  "usersOnline": "{count, plural, one{{count} usuario en línea} other{{count} usuarios en línea}}",
   "@usersOnline": {
     "placeholders": {
       "count": {
@@ -99,8 +99,8 @@
   "failedToLoadErrors": "Error al cargar los errores",
   "noErrorsFound": "No se encontraron errores",
   "everythingLooksGood": "¡Todo se ve bien!",
-  "occurrences": "ocurrencias",
-  "sessionsAffected": "sesiones afectadas",
+  "occurrences": "{count, plural, one{{formattedCount} ocurrencia} other{{formattedCount} ocurrencias}}",
+  "sessionsAffected": "{count, plural, one{{count} sesión afectada} other{{count} sesiones afectadas}}",
   "failedToLoadEventsWithError": "Error al cargar eventos: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -219,7 +219,7 @@
       }
     }
   },
-  "nPages": "{count} páginas",
+  "nPages": "{count, plural, one{{count} página} other{{count} páginas}}",
   "@nPages": {
     "placeholders": {
       "count": {
@@ -370,7 +370,7 @@
   "dataNotFound": "Datos no encontrados.",
   "serverError": "Error del servidor. Inténtalo más tarde.",
   "failedToLoadGeneric": "Error al cargar los datos. Inténtalo de nuevo.",
-  "chartDataPoints": "Gráfico con {count} puntos de datos",
+  "chartDataPoints": "{count, plural, one{Gráfico con {count} punto de datos} other{Gráfico con {count} puntos de datos}}",
   "@chartDataPoints": {
     "placeholders": {
       "count": {
@@ -397,15 +397,18 @@
   "loadingContent": "Cargando contenido",
   "language": "Idioma",
   "selectLanguage": "Seleccionar idioma",
-  "nUsers": "{count} usuarios",
+  "nUsers": "{count, plural, one{{formattedCount} usuario} other{{formattedCount} usuarios}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
   },
-  "nSessions": "{count} sesiones",
+  "nSessions": "{count, plural, one{{count} sesión} other{{count} sesiones}}",
   "@nSessions": {
     "placeholders": {
       "count": {
@@ -457,7 +460,7 @@
   "noReplayEvents": "Sin eventos de reproducción",
   "totalEvents": "Total de eventos",
   "userActionsLabel": "Acciones del usuario",
-  "eventTimelineActions": "Línea de tiempo ({count} acciones)",
+  "eventTimelineActions": "{count, plural, one{Línea de tiempo ({count} acción)} other{Línea de tiempo ({count} acciones)}}",
   "@eventTimelineActions": {
     "placeholders": {
       "count": {
@@ -539,10 +542,13 @@
   "journeySteps": "Pasos",
   "failedToLoadJourneys": "Error al cargar recorridos",
   "noJourneysFound": "No se encontraron recorridos",
-  "journeySessions": "{count} sesiones",
+  "journeySessions": "{count, plural, one{{formattedCount} sesión} other{{formattedCount} sesiones}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "Error al cargar atributos de usuarios",
   "noUserTraits": "No se encontraron atributos",
   "noUserTraitsHint": "Los atributos aparecerán cuando los usuarios se identifiquen con propiedades personalizadas",
-  "traitUsersCount": "{count} usuarios",
+  "traitUsersCount": "{count, plural, one{{formattedCount} usuario} other{{formattedCount} usuarios}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} sesiones ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, one{{formattedCount} sesión ({percentage}%)} other{{formattedCount} sesiones ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

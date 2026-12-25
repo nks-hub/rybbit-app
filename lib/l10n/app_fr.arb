@@ -78,7 +78,7 @@
   "funnels": "Entonnoirs",
   "replay": "Replay",
   "config": "Configuration",
-  "usersOnline": "{count} utilisateurs en ligne",
+  "usersOnline": "{count, plural, one{{count} utilisateur en ligne} other{{count} utilisateurs en ligne}}",
   "@usersOnline": {
     "placeholders": {
       "count": {
@@ -99,8 +99,8 @@
   "failedToLoadErrors": "Échec du chargement des erreurs",
   "noErrorsFound": "Aucune erreur trouvée",
   "everythingLooksGood": "Tout semble en ordre !",
-  "occurrences": "occurrences",
-  "sessionsAffected": "sessions affectées",
+  "occurrences": "{count, plural, one{{formattedCount} occurrence} other{{formattedCount} occurrences}}",
+  "sessionsAffected": "{count, plural, one{{count} session affectée} other{{count} sessions affectées}}",
   "failedToLoadEventsWithError": "Échec du chargement des événements : {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -219,7 +219,7 @@
       }
     }
   },
-  "nPages": "{count} pages",
+  "nPages": "{count, plural, one{{count} page} other{{count} pages}}",
   "@nPages": {
     "placeholders": {
       "count": {
@@ -370,7 +370,7 @@
   "dataNotFound": "Données introuvables.",
   "serverError": "Erreur serveur. Veuillez réessayer plus tard.",
   "failedToLoadGeneric": "Échec du chargement des données. Veuillez réessayer.",
-  "chartDataPoints": "Graphique avec {count} points de données",
+  "chartDataPoints": "{count, plural, one{Graphique avec {count} point de données} other{Graphique avec {count} points de données}}",
   "@chartDataPoints": {
     "placeholders": {
       "count": {
@@ -397,15 +397,18 @@
   "loadingContent": "Chargement du contenu",
   "language": "Langue",
   "selectLanguage": "Sélectionner la langue",
-  "nUsers": "{count} utilisateurs",
+  "nUsers": "{count, plural, one{{formattedCount} utilisateur} other{{formattedCount} utilisateurs}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
   },
-  "nSessions": "{count} sessions",
+  "nSessions": "{count, plural, one{{count} session} other{{count} sessions}}",
   "@nSessions": {
     "placeholders": {
       "count": {
@@ -457,7 +460,7 @@
   "noReplayEvents": "Aucun événement de replay",
   "totalEvents": "Total des événements",
   "userActionsLabel": "Actions utilisateur",
-  "eventTimelineActions": "Chronologie ({count} actions)",
+  "eventTimelineActions": "{count, plural, one{Chronologie ({count} action)} other{Chronologie ({count} actions)}}",
   "@eventTimelineActions": {
     "placeholders": {
       "count": {
@@ -539,10 +542,13 @@
   "journeySteps": "Étapes",
   "failedToLoadJourneys": "Échec du chargement des parcours",
   "noJourneysFound": "Aucun parcours trouvé",
-  "journeySessions": "{count} sessions",
+  "journeySessions": "{count, plural, one{{formattedCount} session} other{{formattedCount} sessions}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "Échec du chargement des attributs utilisateur",
   "noUserTraits": "Aucun attribut trouvé",
   "noUserTraitsHint": "Les attributs apparaîtront lorsque les utilisateurs seront identifiés avec des propriétés personnalisées",
-  "traitUsersCount": "{count} utilisateurs",
+  "traitUsersCount": "{count, plural, one{{formattedCount} utilisateur} other{{formattedCount} utilisateurs}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} sessions ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, one{{formattedCount} session ({percentage}%)} other{{formattedCount} sessions ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

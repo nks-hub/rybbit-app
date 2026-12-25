@@ -99,8 +99,8 @@
   "failedToLoadErrors": "오류를 불러오지 못했습니다",
   "noErrorsFound": "오류를 찾을 수 없습니다",
   "everythingLooksGood": "모든 것이 정상입니다!",
-  "occurrences": "발생 횟수",
-  "sessionsAffected": "영향받은 세션",
+  "occurrences": "{count, plural, other{{formattedCount} 발생 횟수}}",
+  "sessionsAffected": "{count, plural, other{{count} 영향받은 세션}}",
   "failedToLoadEventsWithError": "이벤트를 불러오지 못했습니다: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -397,10 +397,13 @@
   "loadingContent": "콘텐츠 로딩 중",
   "language": "언어",
   "selectLanguage": "언어 선택",
-  "nUsers": "{count}명의 사용자",
+  "nUsers": "{count, plural, other{{formattedCount}명의 사용자}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -539,10 +542,13 @@
   "journeySteps": "단계",
   "failedToLoadJourneys": "사용자 경로를 불러오지 못했습니다",
   "noJourneysFound": "사용자 경로가 없습니다",
-  "journeySessions": "{count} 세션",
+  "journeySessions": "{count, plural, other{{formattedCount} 세션}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "사용자 특성을 불러오지 못했습니다",
   "noUserTraits": "특성이 없습니다",
   "noUserTraitsHint": "사용자가 사용자 정의 속성으로 식별되면 표시됩니다",
-  "traitUsersCount": "{count}명 사용자",
+  "traitUsersCount": "{count, plural, other{{formattedCount}명 사용자}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} 세션 ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, other{{formattedCount} 세션 ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

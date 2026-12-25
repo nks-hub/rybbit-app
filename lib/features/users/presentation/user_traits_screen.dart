@@ -158,7 +158,8 @@ class _TraitKeyCard extends ConsumerWidget {
             ),
           ),
           subtitle: Text(
-            l10n.traitUsersCount(formatNumber(traitKey.userCount)),
+            l10n.traitUsersCount(
+                traitKey.userCount, formatNumber(traitKey.userCount)),
             style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
           ),
           onExpansionChanged: (expanded) {

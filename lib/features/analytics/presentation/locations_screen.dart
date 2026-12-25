@@ -249,6 +249,7 @@ class _CountrySection extends StatelessWidget {
         ),
         subtitle: Text(
           l10n.sessionsWithPercentage(
+            countrySessions,
             formatNumber(countrySessions),
             percentage.toStringAsFixed(1),
           ),

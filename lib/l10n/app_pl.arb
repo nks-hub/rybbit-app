@@ -39,7 +39,7 @@
   "organizations": "Organizacje",
   "noSitesFound": "Nie znaleziono witryn",
   "noSitesHint": "Dodaj witrynę w panelu internetowym, aby rozpocząć.",
-  "siteCount": "{count, plural, one{1 witryna} other{{count} witryn}}",
+  "siteCount": "{count, plural, one{1 witryna} few{{count} witryny} many{{count} witryn} other{{count} witryn}}",
   "@siteCount": {
     "placeholders": {
       "count": {
@@ -78,7 +78,7 @@
   "funnels": "Lejki",
   "replay": "Odtwarzanie",
   "config": "Konfiguracja",
-  "usersOnline": "{count} użytkowników online",
+  "usersOnline": "{count, plural, one{{count} użytkownik online} few{{count} użytkowników online} many{{count} użytkowników online} other{{count} użytkowników online}}",
   "@usersOnline": {
     "placeholders": {
       "count": {
@@ -99,8 +99,8 @@
   "failedToLoadErrors": "Nie udało się załadować błędów",
   "noErrorsFound": "Nie znaleziono błędów",
   "everythingLooksGood": "Wszystko wygląda dobrze!",
-  "occurrences": "wystąpienia",
-  "sessionsAffected": "dotknięte sesje",
+  "occurrences": "{count, plural, one{{formattedCount} wystąpienie} few{{formattedCount} wystąpienia} many{{formattedCount} wystąpień} other{{formattedCount} wystąpień}}",
+  "sessionsAffected": "{count, plural, one{{count} dotknięta sesja} few{{count} dotknięte sesje} many{{count} dotkniętych sesji} other{{count} dotkniętych sesji}}",
   "failedToLoadEventsWithError": "Nie udało się załadować zdarzeń: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -219,7 +219,7 @@
       }
     }
   },
-  "nPages": "{count} stron",
+  "nPages": "{count, plural, one{{count} strona} few{{count} strony} many{{count} stron} other{{count} stron}}",
   "@nPages": {
     "placeholders": {
       "count": {
@@ -370,7 +370,7 @@
   "dataNotFound": "Nie znaleziono danych.",
   "serverError": "Błąd serwera. Spróbuj ponownie później.",
   "failedToLoadGeneric": "Nie udało się załadować danych. Spróbuj ponownie.",
-  "chartDataPoints": "Wykres z {count} punktami danych",
+  "chartDataPoints": "{count, plural, one{Wykres z {count} punktem danych} few{Wykres z {count} punktami danych} many{Wykres z {count} punktami danych} other{Wykres z {count} punktami danych}}",
   "@chartDataPoints": {
     "placeholders": {
       "count": {
@@ -397,15 +397,18 @@
   "loadingContent": "Ładowanie zawartości",
   "language": "Język",
   "selectLanguage": "Wybierz język",
-  "nUsers": "{count} użytkowników",
+  "nUsers": "{count, plural, one{{formattedCount} użytkownik} few{{formattedCount} użytkowników} many{{formattedCount} użytkowników} other{{formattedCount} użytkowników}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
   },
-  "nSessions": "{count} sesji",
+  "nSessions": "{count, plural, one{{count} sesja} few{{count} sesje} many{{count} sesji} other{{count} sesji}}",
   "@nSessions": {
     "placeholders": {
       "count": {
@@ -457,7 +460,7 @@
   "noReplayEvents": "Brak zdarzeń powtórki",
   "totalEvents": "Łącznie wydarzeń",
   "userActionsLabel": "Akcje użytkownika",
-  "eventTimelineActions": "Oś czasu ({count} akcji)",
+  "eventTimelineActions": "{count, plural, one{Oś czasu ({count} akcja)} few{Oś czasu ({count} akcje)} many{Oś czasu ({count} akcji)} other{Oś czasu ({count} akcji)}}",
   "@eventTimelineActions": {
     "placeholders": {
       "count": {
@@ -539,10 +542,13 @@
   "journeySteps": "Kroki",
   "failedToLoadJourneys": "Nie udało się załadować ścieżek",
   "noJourneysFound": "Nie znaleziono ścieżek",
-  "journeySessions": "{count} sesji",
+  "journeySessions": "{count, plural, one{{formattedCount} sesja} few{{formattedCount} sesje} many{{formattedCount} sesji} other{{formattedCount} sesji}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "Nie udało się załadować cech użytkowników",
   "noUserTraits": "Nie znaleziono cech",
   "noUserTraitsHint": "Cechy pojawią się po zidentyfikowaniu użytkowników z niestandardowymi właściwościami",
-  "traitUsersCount": "{count} użytkowników",
+  "traitUsersCount": "{count, plural, one{{formattedCount} użytkownik} few{{formattedCount} użytkowników} many{{formattedCount} użytkowników} other{{formattedCount} użytkowników}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} sesji ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, one{{formattedCount} sesja ({percentage}%)} few{{formattedCount} sesje ({percentage}%)} many{{formattedCount} sesji ({percentage}%)} other{{formattedCount} sesji ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

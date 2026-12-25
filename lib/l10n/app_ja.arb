@@ -99,8 +99,8 @@
   "failedToLoadErrors": "エラーの読み込みに失敗しました",
   "noErrorsFound": "エラーは見つかりませんでした",
   "everythingLooksGood": "すべて正常です！",
-  "occurrences": "発生回数",
-  "sessionsAffected": "影響を受けたセッション",
+  "occurrences": "{count, plural, other{{formattedCount} 発生回数}}",
+  "sessionsAffected": "{count, plural, other{{count} 影響を受けたセッション}}",
   "failedToLoadEventsWithError": "イベントの読み込みに失敗しました: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -397,10 +397,13 @@
   "loadingContent": "コンテンツを読み込み中",
   "language": "言語",
   "selectLanguage": "言語を選択",
-  "nUsers": "{count}人のユーザー",
+  "nUsers": "{count, plural, other{{formattedCount}人のユーザー}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -539,10 +542,13 @@
   "journeySteps": "ステップ",
   "failedToLoadJourneys": "ジャーニーの読み込みに失敗しました",
   "noJourneysFound": "ジャーニーが見つかりません",
-  "journeySessions": "{count}セッション",
+  "journeySessions": "{count, plural, other{{formattedCount}セッション}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "ユーザートレイトの読み込みに失敗しました",
   "noUserTraits": "トレイトが見つかりません",
   "noUserTraitsHint": "カスタムプロパティでユーザーが識別されると表示されます",
-  "traitUsersCount": "{count}ユーザー",
+  "traitUsersCount": "{count, plural, other{{formattedCount}ユーザー}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count}セッション ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, other{{formattedCount}セッション ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {

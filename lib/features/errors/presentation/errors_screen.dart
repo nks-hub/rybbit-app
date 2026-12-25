@@ -185,7 +185,8 @@ class _ErrorNameCard extends ConsumerWidget {
                         ),
                         const Spacer(),
                         Text(
-                          '${formatNumber(error.count)} ${l10n.occurrences}',
+                          l10n.occurrences(
+                              error.count, formatNumber(error.count)),
                           style:
                               theme.textTheme.bodySmall?.copyWith(fontSize: 11),
                         ),
@@ -208,7 +209,7 @@ class _ErrorNameCard extends ConsumerWidget {
                             color: theme.textTheme.bodySmall?.color),
                         const SizedBox(width: 4),
                         Text(
-                          '${error.sessionCount} ${l10n.sessionsAffected}',
+                          l10n.sessionsAffected(error.sessionCount),
                           style:
                               theme.textTheme.bodySmall?.copyWith(fontSize: 11),
                         ),

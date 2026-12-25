@@ -254,10 +254,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get everythingLooksGood => '一切正常！';
 
   @override
-  String get occurrences => '发生次数';
+  String occurrences(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount 发生次数',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get sessionsAffected => '受影响的会话';
+  String sessionsAffected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 受影响的会话',
+    );
+    return '$_temp0';
+  }
 
   @override
   String failedToLoadEventsWithError(String error) {
@@ -522,8 +536,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstSeen => '首次在线';
 
   @override
-  String nUsers(String count) {
-    return '$count 位用户';
+  String nUsers(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount 位用户',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1097,8 +1116,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noJourneysFound => '未找到用户路径';
 
   @override
-  String journeySessions(String count) {
-    return '$count个会话';
+  String journeySessions(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount个会话',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1135,8 +1159,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noUserTraitsHint => '当用户使用自定义属性标识时将显示特征';
 
   @override
-  String traitUsersCount(String count) {
-    return '$count个用户';
+  String traitUsersCount(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount个用户',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1233,8 +1262,17 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String sessionsWithPercentage(String count, String percentage) {
-    return '$count个会话 ($percentage%)';
+  String sessionsWithPercentage(
+    int count,
+    String formattedCount,
+    String percentage,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount个会话 ($percentage%)',
+    );
+    return '$_temp0';
   }
 
   @override

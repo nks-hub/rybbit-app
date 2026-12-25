@@ -78,7 +78,7 @@
   "funnels": "Funnel",
   "replay": "Riproduzione",
   "config": "Configurazione",
-  "usersOnline": "{count} utenti online",
+  "usersOnline": "{count, plural, one{{count} utente online} other{{count} utenti online}}",
   "@usersOnline": {
     "placeholders": {
       "count": {
@@ -99,8 +99,8 @@
   "failedToLoadErrors": "Impossibile caricare gli errori",
   "noErrorsFound": "Nessun errore trovato",
   "everythingLooksGood": "Tutto sembra a posto!",
-  "occurrences": "occorrenze",
-  "sessionsAffected": "sessioni interessate",
+  "occurrences": "{count, plural, one{{formattedCount} occorrenza} other{{formattedCount} occorrenze}}",
+  "sessionsAffected": "{count, plural, one{{count} sessione interessata} other{{count} sessioni interessate}}",
   "failedToLoadEventsWithError": "Impossibile caricare gli eventi: {error}",
   "@failedToLoadEventsWithError": {
     "placeholders": {
@@ -219,7 +219,7 @@
       }
     }
   },
-  "nPages": "{count} pagine",
+  "nPages": "{count, plural, one{{count} pagina} other{{count} pagine}}",
   "@nPages": {
     "placeholders": {
       "count": {
@@ -370,7 +370,7 @@
   "dataNotFound": "Dati non trovati.",
   "serverError": "Errore del server. Riprovare più tardi.",
   "failedToLoadGeneric": "Impossibile caricare i dati. Riprovare.",
-  "chartDataPoints": "Grafico con {count} punti dati",
+  "chartDataPoints": "{count, plural, one{Grafico con {count} punto dati} other{Grafico con {count} punti dati}}",
   "@chartDataPoints": {
     "placeholders": {
       "count": {
@@ -397,15 +397,18 @@
   "loadingContent": "Caricamento del contenuto",
   "language": "Lingua",
   "selectLanguage": "Seleziona lingua",
-  "nUsers": "{count} utenti",
+  "nUsers": "{count, plural, one{{formattedCount} utente} other{{formattedCount} utenti}}",
   "@nUsers": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
   },
-  "nSessions": "{count} sessioni",
+  "nSessions": "{count, plural, one{{count} sessione} other{{count} sessioni}}",
   "@nSessions": {
     "placeholders": {
       "count": {
@@ -457,7 +460,7 @@
   "noReplayEvents": "Nessun evento di replay",
   "totalEvents": "Totale eventi",
   "userActionsLabel": "Azioni utente",
-  "eventTimelineActions": "Cronologia eventi ({count} azioni)",
+  "eventTimelineActions": "{count, plural, one{Cronologia eventi ({count} azione)} other{Cronologia eventi ({count} azioni)}}",
   "@eventTimelineActions": {
     "placeholders": {
       "count": {
@@ -539,10 +542,13 @@
   "journeySteps": "Passaggi",
   "failedToLoadJourneys": "Impossibile caricare i percorsi",
   "noJourneysFound": "Nessun percorso trovato",
-  "journeySessions": "{count} sessioni",
+  "journeySessions": "{count, plural, one{{formattedCount} sessione} other{{formattedCount} sessioni}}",
   "@journeySessions": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -558,10 +564,13 @@
   "failedToLoadUserTraits": "Impossibile caricare gli attributi utente",
   "noUserTraits": "Nessun attributo trovato",
   "noUserTraitsHint": "Gli attributi appariranno quando gli utenti verranno identificati con proprietà personalizzate",
-  "traitUsersCount": "{count} utenti",
+  "traitUsersCount": "{count, plural, one{{formattedCount} utente} other{{formattedCount} utenti}}",
   "@traitUsersCount": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       }
     }
@@ -608,7 +617,7 @@
   "asnDomain": "Dominio ASN",
   "utmMedium": "UTM Mezzo",
   "utmCampaign": "UTM Campagna",
-  "nMoreItems": "+{count} altri",
+  "nMoreItems": "{count, plural, one{+{count} altro} other{+{count} altri}}",
   "@nMoreItems": {
     "placeholders": {
       "count": {
@@ -616,10 +625,13 @@
       }
     }
   },
-  "sessionsWithPercentage": "{count} sessioni ({percentage}%)",
+  "sessionsWithPercentage": "{count, plural, one{{formattedCount} sessione ({percentage}%)} other{{formattedCount} sessioni ({percentage}%)}}",
   "@sessionsWithPercentage": {
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "formattedCount": {
         "type": "String"
       },
       "percentage": {
