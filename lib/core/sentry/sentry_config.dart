@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -14,6 +15,28 @@ void applySentryPrivacy(SentryOptions options) {
   // The Dio integration would attach every request as a breadcrumb, with
   // the server address, site id and filters in its URL.
   options.recordHttpBreadcrumbs = false;
+  options.beforeSend = (event, hint) => _withoutServerAddress(event);
+}
+
+/// A failed request names the server twice: the Dio integration attaches the
+/// request URL to the event, and the socket error repeats the host name.
+SentryEvent _withoutServerAddress(SentryEvent event) {
+  final exceptions = event.exceptions ?? const <SentryException>[];
+  final hosts = {
+    for (final exception in exceptions)
+      if (exception.throwable case DioException(:final requestOptions))
+        requestOptions.uri.host,
+  }..remove('');
+  if (hosts.isEmpty) return event;
+
+  event.request = null;
+  for (final exception in exceptions) {
+    exception.value = hosts.fold(
+      exception.value,
+      (text, host) => text?.replaceAll(host, '[server]'),
+    );
+  }
+  return event;
 }
 
 class SentryConfig {
