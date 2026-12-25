@@ -95,6 +95,27 @@ void main() {
     expect(calls('/api/sites/1/session-locations'), 1);
   });
 
+  test('a server upgraded while the app runs is asked on the current paths',
+      () async {
+    answer('/api/sites/1/errors/names', status: 404);
+    answer('/api/sites/1/error-names');
+    final errors = ErrorsRepository(dio);
+    await errors.getErrorNames('1', {});
+
+    answer('/api/sites/1/errors/names');
+    answer('/api/sites/1/error-names', status: 404);
+    answer('/api/sites/1/sessions/locations');
+    await errors.getErrorNames('1', {});
+    await AnalyticsRepository(dio).getSessionLocations('1', {});
+
+    expect(calls('/api/sites/1/sessions/locations'), 1);
+    verifyNever(() => dio.get(
+          '/api/sites/1/session-locations',
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ));
+  });
+
   test('404 on both paths is thrown and nothing is remembered', () async {
     answer('/api/sites/1/errors/names', status: 404);
     answer('/api/sites/1/error-names', status: 404);
