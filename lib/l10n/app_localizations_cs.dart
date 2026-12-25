@@ -1388,4 +1388,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get eventTypeScreenview => 'Zobrazení obrazovky';
+
+  @override
+  String get notSupportedByServer => 'Tento server to nepodporuje';
 }

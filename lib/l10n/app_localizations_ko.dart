@@ -1366,4 +1366,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get eventTypeScreenview => '화면조회';
+
+  @override
+  String get notSupportedByServer => '이 서버에서는 지원되지 않습니다';
 }

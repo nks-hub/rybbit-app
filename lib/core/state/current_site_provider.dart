@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../storage/storage_service.dart';
+import 'filter_controller.dart';
 
 const _siteIdKey = 'current_site_id';
 const _siteDomainKey = 'current_site_domain';
@@ -12,6 +13,10 @@ class CurrentSiteIdNotifier extends Notifier<String?> {
   }
 
   void set(String? siteId) {
+    // Filter values belong to one site and may match nothing on another.
+    if (siteId != state) {
+      ref.read(filterControllerProvider.notifier).clearFilters();
+    }
     state = siteId;
     final storage = ref.read(storageServiceProvider);
     if (siteId != null) {

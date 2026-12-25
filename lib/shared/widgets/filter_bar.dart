@@ -100,12 +100,25 @@ class FilterBar extends StatelessWidget {
 class AddFilterDialog extends StatefulWidget {
   final bool isMobile;
 
-  const AddFilterDialog({super.key, this.isMobile = false});
+  final Set<FilterParameter> hiddenParameters;
 
-  static Future<Filter?> show(BuildContext context, {bool isMobile = false}) {
+  const AddFilterDialog({
+    super.key,
+    this.isMobile = false,
+    this.hiddenParameters = const {},
+  });
+
+  static Future<Filter?> show(
+    BuildContext context, {
+    bool isMobile = false,
+    Set<FilterParameter> hiddenParameters = const {},
+  }) {
     return showDialog<Filter>(
       context: context,
-      builder: (context) => AddFilterDialog(isMobile: isMobile),
+      builder: (context) => AddFilterDialog(
+        isMobile: isMobile,
+        hiddenParameters: hiddenParameters,
+      ),
     );
   }
 
@@ -121,6 +134,7 @@ class _AddFilterDialogState extends State<AddFilterDialog> {
     return FilterParameter.values.where((p) {
       if (widget.isMobile && p.isWebOnly) return false;
       if (!widget.isMobile && p.isMobileOnly) return false;
+      if (widget.hiddenParameters.contains(p)) return false;
       return true;
     }).toList();
   }

@@ -2647,6 +2647,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Screenview'**
   String get eventTypeScreenview;
+
+  /// No description provided for @notSupportedByServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not supported by this server'**
+  String get notSupportedByServer;
 }
 
 class _AppLocalizationsDelegate

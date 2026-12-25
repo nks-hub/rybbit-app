@@ -1392,4 +1392,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeScreenview => 'Bildschirmaufruf';
+
+  @override
+  String get notSupportedByServer => 'Wird von diesem Server nicht unterstützt';
 }

@@ -1366,4 +1366,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get eventTypeScreenview => 'スクリーンビュー';
+
+  @override
+  String get notSupportedByServer => 'このサーバーは対応していません';
 }

@@ -20,6 +20,14 @@ class FilterController extends Notifier<List<Filter>> {
     state = updated;
   }
 
+  void removeParameters(Set<FilterParameter> parameters) {
+    if (!state.any((f) => parameters.contains(f.parameter))) return;
+    state = [
+      for (final f in state)
+        if (!parameters.contains(f.parameter)) f,
+    ];
+  }
+
   void clearFilters() {
     state = [];
   }

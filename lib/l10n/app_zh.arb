@@ -722,5 +722,6 @@
   "appVersions": "应用版本",
   "deviceModel": "设备型号",
   "sdkInfo": "设备信息",
-  "eventTypeScreenview": "屏幕浏览"
+  "eventTypeScreenview": "屏幕浏览",
+  "notSupportedByServer": "此服务器不支持"
 }

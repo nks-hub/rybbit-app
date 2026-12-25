@@ -722,5 +722,6 @@
   "sdkInfo": "Informace o zařízení",
   "minScreenviews": "Min. zobrazení obrazovek",
   "appBadge": "Aplikace",
-  "eventTypeScreenview": "Zobrazení obrazovky"
+  "eventTypeScreenview": "Zobrazení obrazovky",
+  "notSupportedByServer": "Tento server to nepodporuje"
 }

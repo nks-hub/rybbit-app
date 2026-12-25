@@ -1366,4 +1366,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get eventTypeScreenview => '屏幕浏览';
+
+  @override
+  String get notSupportedByServer => '此服务器不支持';
 }

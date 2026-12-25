@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/models/filter.dart';
 import '../../../shared/models/overview.dart';
 import '../../../shared/models/time_range.dart';
 import '../../../shared/utils/formatters.dart';
@@ -13,6 +14,7 @@ import '../../../shared/widgets/time_range_picker.dart';
 import '../../../shared/widgets/time_series_chart.dart';
 import '../../../core/state/current_site_provider.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../metrics/application/app_dimension_support.dart';
 import '../application/analytics_controller.dart';
 import '../../../core/state/filter_controller.dart';
 import '../../../core/state/time_range_controller.dart';
@@ -247,7 +249,8 @@ class AnalyticsScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _buildQuickLinks(context, isMobile),
+                  _buildQuickLinks(context, isMobile,
+                      ref.watch(appDimensionsSupportedProvider)),
                 ],
               ),
             ),
@@ -347,7 +350,8 @@ class AnalyticsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildQuickLinks(BuildContext context, bool isMobile) {
+  Widget _buildQuickLinks(
+      BuildContext context, bool isMobile, bool appDimensions) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
@@ -453,10 +457,12 @@ class AnalyticsScreen extends ConsumerWidget {
           sectionTitle(l10n.devices.toUpperCase()),
           grid([
             if (isMobile) ...[
-              linkCard(l10n.devices, Icons.smartphone,
-                  () => context.push('/analytics/$siteId/metrics/device_model')),
-              linkCard(l10n.appVersions, Icons.label_outlined,
-                  () => context.push('/analytics/$siteId/metrics/app_version')),
+              if (appDimensions) ...[
+                linkCard(l10n.devices, Icons.smartphone,
+                    () => context.push('/analytics/$siteId/metrics/device_model')),
+                linkCard(l10n.appVersions, Icons.label_outlined,
+                    () => context.push('/analytics/$siteId/metrics/app_version')),
+              ],
             ] else ...[
               linkCard(l10n.devices, Icons.devices,
                   () => context.push('/analytics/$siteId/metrics/device_type')),
@@ -632,7 +638,13 @@ class AnalyticsScreen extends ConsumerWidget {
 
   Future<void> _showAddFilter(BuildContext context, WidgetRef ref) async {
     final isMobile = ref.read(currentSiteIsMobileProvider);
-    final filter = await AddFilterDialog.show(context, isMobile: isMobile);
+    final filter = await AddFilterDialog.show(
+      context,
+      isMobile: isMobile,
+      hiddenParameters: ref.read(appDimensionsSupportedProvider)
+          ? const {}
+          : const {FilterParameter.appVersion, FilterParameter.deviceModel},
+    );
     if (filter != null) {
       ref.read(filterControllerProvider.notifier).addFilter(filter);
     }

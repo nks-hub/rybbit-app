@@ -1,12 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/network/cache_interceptor.dart';
 import '../../../core/state/filter_controller.dart';
 import '../../../core/state/paginated_notifier_mixin.dart';
 import '../../../core/state/time_range_controller.dart';
 import '../../../features/analytics/data/analytics_repository.dart';
+import '../../../shared/models/filter.dart';
 import '../../../shared/models/metric.dart';
+import 'app_dimension_support.dart';
 
 class MetricsKey {
   final String siteId;
@@ -31,6 +34,7 @@ class MetricsState {
   final int currentPage;
   final bool hasMore;
   final bool isLoadingMore;
+  final bool unsupported;
 
   const MetricsState({
     this.items = const [],
@@ -38,6 +42,7 @@ class MetricsState {
     this.currentPage = 1,
     this.hasMore = true,
     this.isLoadingMore = false,
+    this.unsupported = false,
   });
 
   MetricsState copyWith({
@@ -53,6 +58,7 @@ class MetricsState {
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      unsupported: unsupported,
     );
   }
 }
@@ -134,6 +140,11 @@ class MetricsController
 
   Future<MetricsState> _loadData(MetricsKey key, {required int page}) async {
     _cancelToken?.cancel();
+    final isAppDimension = appDimensionParameters.contains(key.parameter);
+    const unsupported = MetricsState(hasMore: false, unsupported: true);
+    if (isAppDimension && !ref.read(appDimensionsSupportedProvider)) {
+      return unsupported;
+    }
     _cancelToken = CancelToken();
     final token = _cancelToken!;
 
@@ -148,8 +159,20 @@ class MetricsController
       'page': page.toString(),
     };
 
-    final response =
-        await repo.getMetric(key.siteId, key.parameter, params, cancelToken: token);
+    final MetricResponse response;
+    try {
+      response = await repo.getMetric(key.siteId, key.parameter, params,
+          cancelToken: token);
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      if (!isAppDimension || (status != 400 && status != 500)) rethrow;
+      ref
+          .read(serversWithoutAppDimensionsProvider.notifier)
+          .add(ref.read(appConfigNotifierProvider).baseUrl);
+      ref.read(filterControllerProvider.notifier).removeParameters(
+          {FilterParameter.appVersion, FilterParameter.deviceModel});
+      return unsupported;
+    }
 
     return MetricsState(
       items: response.data,

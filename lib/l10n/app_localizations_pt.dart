@@ -1382,4 +1382,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get eventTypeScreenview => 'Visualização de tela';
+
+  @override
+  String get notSupportedByServer => 'Não suportado por este servidor';
 }

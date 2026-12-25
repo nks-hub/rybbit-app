@@ -722,5 +722,6 @@
   "appVersions": "Wersje aplikacji",
   "deviceModel": "Model urządzenia",
   "sdkInfo": "Informacje o urządzeniu",
-  "eventTypeScreenview": "Wyświetlenie ekranu"
+  "eventTypeScreenview": "Wyświetlenie ekranu",
+  "notSupportedByServer": "Ten serwer tego nie obsługuje"
 }

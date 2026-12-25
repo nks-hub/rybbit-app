@@ -722,5 +722,6 @@
   "appVersions": "アプリバージョン",
   "deviceModel": "デバイスモデル",
   "sdkInfo": "デバイス情報",
-  "eventTypeScreenview": "スクリーンビュー"
+  "eventTypeScreenview": "スクリーンビュー",
+  "notSupportedByServer": "このサーバーは対応していません"
 }

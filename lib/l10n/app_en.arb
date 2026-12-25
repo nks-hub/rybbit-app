@@ -518,5 +518,6 @@
   "sdkInfo": "Device Info",
   "minScreenviews": "Min Screenviews",
   "appBadge": "App",
-  "eventTypeScreenview": "Screenview"
+  "eventTypeScreenview": "Screenview",
+  "notSupportedByServer": "Not supported by this server"
 }
