@@ -737,5 +737,5 @@
   "eventTypeScreenview": "スクリーンビュー",
   "notSupportedByServer": "このサーバーは対応していません",
   "goalTypeReadOnly": "このタイプの目標は Rybbit のダッシュボードでのみ編集できます",
-  "orgApiKeyRejected": "サーバーがこの組織の API キーを拒否しました。組織キーには Rybbit 2.9 以降が必要です。古いサーバーでは個人の API キーを使用してください。"
+  "orgApiKeyRejected": "サーバーがこの組織の API キーを拒否しました。キーが正しく入力されているか確認してください。組織キーには Rybbit 2.9 以降が必要です。古いサーバーでは個人の API キーを使用してください。"
 }

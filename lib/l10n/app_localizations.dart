@@ -2667,7 +2667,7 @@ abstract class AppLocalizations {
   /// No description provided for @orgApiKeyRejected.
   ///
   /// In en, this message translates to:
-  /// **'The server rejected this organization API key. Organization keys need Rybbit 2.9 or newer. On older servers, use a personal API key.'**
+  /// **'The server rejected this organization API key. Check that it is entered correctly. Organization keys need Rybbit 2.9 or newer. On older servers, use a personal API key.'**
   String get orgApiKeyRejected;
 }
 

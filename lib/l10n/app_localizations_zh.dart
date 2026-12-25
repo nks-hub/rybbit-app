@@ -1413,5 +1413,5 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      '服务器拒绝了此组织 API 密钥。组织密钥需要 Rybbit 2.9 或更高版本。在旧版本服务器上请使用个人 API 密钥。';
+      '服务器拒绝了此组织 API 密钥。请检查密钥是否输入正确。组织密钥需要 Rybbit 2.9 或更高版本。在旧版本服务器上请使用个人 API 密钥。';
 }

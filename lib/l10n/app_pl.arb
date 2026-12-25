@@ -737,5 +737,5 @@
   "eventTypeScreenview": "Wyświetlenie ekranu",
   "notSupportedByServer": "Ten serwer tego nie obsługuje",
   "goalTypeReadOnly": "Ten typ celu można edytować tylko w panelu Rybbit",
-  "orgApiKeyRejected": "Serwer odrzucił ten klucz API organizacji. Klucze organizacji wymagają Rybbit 2.9 lub nowszego. Na starszych serwerach użyj osobistego klucza API."
+  "orgApiKeyRejected": "Serwer odrzucił ten klucz API organizacji. Sprawdź, czy został wpisany poprawnie. Klucze organizacji wymagają Rybbit 2.9 lub nowszego. Na starszych serwerach użyj osobistego klucza API."
 }

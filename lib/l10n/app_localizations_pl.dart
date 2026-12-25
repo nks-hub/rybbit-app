@@ -1492,5 +1492,5 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      'Serwer odrzucił ten klucz API organizacji. Klucze organizacji wymagają Rybbit 2.9 lub nowszego. Na starszych serwerach użyj osobistego klucza API.';
+      'Serwer odrzucił ten klucz API organizacji. Sprawdź, czy został wpisany poprawnie. Klucze organizacji wymagają Rybbit 2.9 lub nowszego. Na starszych serwerach użyj osobistego klucza API.';
 }

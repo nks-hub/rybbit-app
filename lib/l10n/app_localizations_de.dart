@@ -1476,5 +1476,5 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      'Der Server hat diesen API-Schlüssel der Organisation abgelehnt. Organisationsschlüssel erfordern Rybbit 2.9 oder neuer. Verwenden Sie auf älteren Servern einen persönlichen API-Schlüssel.';
+      'Der Server hat diesen API-Schlüssel der Organisation abgelehnt. Prüfen Sie, ob er richtig eingegeben ist. Organisationsschlüssel erfordern Rybbit 2.9 oder neuer. Verwenden Sie auf älteren Servern einen persönlichen API-Schlüssel.';
 }

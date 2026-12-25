@@ -1456,5 +1456,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      'The server rejected this organization API key. Organization keys need Rybbit 2.9 or newer. On older servers, use a personal API key.';
+      'The server rejected this organization API key. Check that it is entered correctly. Organization keys need Rybbit 2.9 or newer. On older servers, use a personal API key.';
 }

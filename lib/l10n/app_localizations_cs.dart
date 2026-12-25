@@ -1483,5 +1483,5 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      'Server tento organizační API klíč odmítl. Organizační klíče vyžadují Rybbit 2.9 nebo novější. Na starším serveru použijte osobní API klíč.';
+      'Server tento organizační API klíč odmítl. Zkontrolujte, jestli je zadaný správně. Organizační klíče vyžadují Rybbit 2.9 nebo novější. Na starším serveru použijte osobní API klíč.';
 }

@@ -1413,5 +1413,5 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      '서버가 이 조직 API 키를 거부했습니다. 조직 키는 Rybbit 2.9 이상이 필요합니다. 이전 버전 서버에서는 개인 API 키를 사용하세요.';
+      '서버가 이 조직 API 키를 거부했습니다. 키를 올바르게 입력했는지 확인하세요. 조직 키는 Rybbit 2.9 이상이 필요합니다. 이전 버전 서버에서는 개인 API 키를 사용하세요.';
 }

@@ -1466,5 +1466,5 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      'O servidor rejeitou esta chave de API da organização. As chaves de organização exigem o Rybbit 2.9 ou mais recente. Em servidores antigos, use uma chave de API pessoal.';
+      'O servidor rejeitou esta chave de API da organização. Verifique se foi digitada corretamente. As chaves de organização exigem o Rybbit 2.9 ou mais recente. Em servidores antigos, use uma chave de API pessoal.';
 }

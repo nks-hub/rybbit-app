@@ -1413,5 +1413,5 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get orgApiKeyRejected =>
-      'サーバーがこの組織の API キーを拒否しました。組織キーには Rybbit 2.9 以降が必要です。古いサーバーでは個人の API キーを使用してください。';
+      'サーバーがこの組織の API キーを拒否しました。キーが正しく入力されているか確認してください。組織キーには Rybbit 2.9 以降が必要です。古いサーバーでは個人の API キーを使用してください。';
 }
