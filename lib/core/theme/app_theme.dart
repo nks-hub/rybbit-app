@@ -16,6 +16,8 @@ class AppTheme {
       colorScheme: const ColorScheme.dark(
         primary: _primaryColor,
         secondary: _primaryColor,
+        secondaryContainer: Color(0xFF312E81),
+        onSecondaryContainer: Color(0xFFE0E7FF),
         surface: _surfaceDark,
         onSurface: Colors.white,
         onPrimary: Colors.white,

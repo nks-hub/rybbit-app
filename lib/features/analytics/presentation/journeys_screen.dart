@@ -227,6 +227,7 @@ class _JourneyCard extends StatelessWidget {
                     child: Text(
                       '${journey.percentage.toStringAsFixed(1)}%',
                       style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSecondaryContainer,
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
                       ),
