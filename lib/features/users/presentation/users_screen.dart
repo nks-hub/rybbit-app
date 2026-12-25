@@ -220,7 +220,8 @@ class _UsersScreenState extends ConsumerState<UsersScreen> {
                         child: Row(
                           children: [
                             Text(
-                              l10n.nUsers(usersState.totalCount,
+                              l10n.nUsers(
+                                  pluralCountOf(usersState.totalCount),
                                   formatNumber(usersState.totalCount)),
                               style: theme.textTheme.bodySmall,
                             ),

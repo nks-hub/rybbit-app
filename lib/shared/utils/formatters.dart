@@ -15,6 +15,12 @@ String formatNumber(num value) {
   return value is int ? value.toString() : value.toStringAsFixed(0);
 }
 
+/// The count that picks the plural form of a number shown by [formatNumber].
+///
+/// "1.2K" reads as a large round number whatever the exact value ends in:
+/// Polish says "1002 sesje" but "1.0K sesji".
+int pluralCountOf(int value) => value < 1000 ? value : 1000;
+
 /// Formats duration in seconds to "Xm Ys" or "Xs".
 String formatDuration(num seconds) {
   final totalSeconds = seconds.round();

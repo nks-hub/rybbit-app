@@ -185,8 +185,8 @@ class _ErrorNameCard extends ConsumerWidget {
                         ),
                         const Spacer(),
                         Text(
-                          l10n.occurrences(
-                              error.count, formatNumber(error.count)),
+                          l10n.occurrences(pluralCountOf(error.count),
+                              formatNumber(error.count)),
                           style:
                               theme.textTheme.bodySmall?.copyWith(fontSize: 11),
                         ),

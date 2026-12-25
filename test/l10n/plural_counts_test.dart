@@ -7,17 +7,19 @@ import 'package:rybbit_unofficial/shared/utils/formatters.dart';
 typedef _Message = String Function(AppLocalizations l10n, int count);
 
 final Map<String, _Message> _messages = {
-  'journeySessions': (l, n) => l.journeySessions(n, formatNumber(n)),
-  'nUsers': (l, n) => l.nUsers(n, formatNumber(n)),
+  'journeySessions': (l, n) =>
+      l.journeySessions(pluralCountOf(n), formatNumber(n)),
+  'nUsers': (l, n) => l.nUsers(pluralCountOf(n), formatNumber(n)),
   'nSessions': (l, n) => l.nSessions(n),
   'sessionsWithPercentage': (l, n) =>
-      l.sessionsWithPercentage(n, formatNumber(n), '12.5'),
+      l.sessionsWithPercentage(pluralCountOf(n), formatNumber(n), '12.5'),
   'usersOnline': (l, n) => l.usersOnline(n),
-  'traitUsersCount': (l, n) => l.traitUsersCount(n, formatNumber(n)),
+  'traitUsersCount': (l, n) =>
+      l.traitUsersCount(pluralCountOf(n), formatNumber(n)),
   'nPages': (l, n) => l.nPages(n),
   'chartDataPoints': (l, n) => l.chartDataPoints(n),
   'eventTimelineActions': (l, n) => l.eventTimelineActions(n),
-  'occurrences': (l, n) => l.occurrences(n, formatNumber(n)),
+  'occurrences': (l, n) => l.occurrences(pluralCountOf(n), formatNumber(n)),
   'sessionsAffected': (l, n) => l.sessionsAffected(n),
   'siteCount': (l, n) => l.siteCount(n),
   'nMoreItems': (l, n) => l.nMoreItems(n),
@@ -257,4 +259,16 @@ void main() {
       });
     }
   }
+
+  test('pl abbreviated count does not follow the last digits of the exact one',
+      () {
+    final l10n = lookupAppLocalizations(const Locale('pl'));
+    expect(
+      [
+        for (final count in [1002, 1022, 2003, 1200000])
+          _messages['journeySessions']!(l10n, count),
+      ],
+      ['1.0K sesji', '1.0K sesji', '2.0K sesji', '1.2M sesji'],
+    );
+  });
 }
