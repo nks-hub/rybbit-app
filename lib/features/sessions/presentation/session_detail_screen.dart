@@ -521,7 +521,7 @@ class _EventTimelineItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dt = DateTime.tryParse(event.timestamp);
+    final dt = parseServerTime(event.timestamp);
     final timeStr = dt != null ? DateFormat('HH:mm:ss').format(dt) : '';
 
     Color dotColor;

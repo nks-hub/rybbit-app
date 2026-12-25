@@ -443,9 +443,8 @@ class _RawEventCard extends StatelessWidget {
   }
 
   String _formatTimestamp(String timestamp) {
-    final dt = DateTime.tryParse(timestamp);
-    if (dt == null) return timestamp;
-    final local = dt.toLocal();
+    final local = parseServerTime(timestamp);
+    if (local == null) return timestamp;
     final h = local.hour.toString().padLeft(2, '0');
     final m = local.minute.toString().padLeft(2, '0');
     final s = local.second.toString().padLeft(2, '0');

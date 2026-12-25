@@ -328,7 +328,7 @@ class _ErrorEventTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final isMobile = ref.watch(currentSiteIsMobileProvider);
     final locale = AppLocalizations.of(context)!.localeName;
-    final dt = DateTime.tryParse(event.timestamp);
+    final dt = parseServerTime(event.timestamp);
     final timeStr =
         dt != null ? DateFormat('MMM d, HH:mm:ss', locale).format(dt) : '';
 

@@ -21,6 +21,26 @@ String formatNumber(num value) {
 /// Polish says "1002 sesje" but "1.0K sesji".
 int pluralCountOf(int value) => value < 1000 ? value : 1000;
 
+/// Reads a timestamp from the server as device local time.
+///
+/// ClickHouse answers in UTC without a zone suffix ("2026-01-05 14:33:57"),
+/// which [DateTime.parse] alone takes for local time.
+DateTime? parseServerTime(String? value) {
+  final parsed = value == null ? null : DateTime.tryParse(value);
+  if (parsed == null) return null;
+  if (parsed.isUtc) return parsed.toLocal();
+  return DateTime.utc(
+    parsed.year,
+    parsed.month,
+    parsed.day,
+    parsed.hour,
+    parsed.minute,
+    parsed.second,
+    parsed.millisecond,
+    parsed.microsecond,
+  ).toLocal();
+}
+
 /// Formats duration in seconds to "Xm Ys" or "Xs".
 String formatDuration(num seconds) {
   final totalSeconds = seconds.round();

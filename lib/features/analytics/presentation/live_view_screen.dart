@@ -18,14 +18,13 @@ import '../data/analytics_repository.dart';
 const _liveEventsWindow = Duration(minutes: 5);
 
 /// Servers before 2.10 ignore `past_minutes_*` on /events and return older
-/// events too. Server timestamps are UTC, usually without a zone suffix.
-List<RawEvent> _insideLiveWindow(List<RawEvent> events) {
-  final cutoff = DateTime.now().toUtc().subtract(_liveEventsWindow);
-  return events.where((event) {
-    var time = DateTime.tryParse(event.timestamp);
-    if (time == null) return true;
-    if (!time.isUtc) time = DateTime.parse('${event.timestamp}Z');
-    return !time.isBefore(cutoff);
+/// events too.
+List<RawEvent> _insideLiveWindow(RawEventsResponse response) {
+  final now = response.serverTime ?? DateTime.now();
+  final cutoff = now.subtract(_liveEventsWindow);
+  return response.data.where((event) {
+    final time = parseServerTime(event.timestamp);
+    return time == null || !time.isBefore(cutoff);
   }).toList();
 }
 
@@ -102,8 +101,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> {
           _data = _LiveData(
             liveUserCount: results[0] as int,
             recentOverview: results[1] as Overview,
-            recentEvents:
-                _insideLiveWindow((results[2] as RawEventsResponse).data),
+            recentEvents: _insideLiveWindow(results[2] as RawEventsResponse),
             lastUpdated: DateTime.now(),
           );
           _isLoading = false;
@@ -421,10 +419,8 @@ class _LiveEventTile extends StatelessWidget {
       _ => (const Color(0xFF94A3B8), Icons.circle),
     };
 
-    final dt = DateTime.tryParse(event.timestamp);
-    final timeStr = dt != null
-        ? DateFormat('HH:mm:ss').format(dt.toLocal())
-        : '';
+    final dt = parseServerTime(event.timestamp);
+    final timeStr = dt != null ? DateFormat('HH:mm:ss').format(dt) : '';
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),

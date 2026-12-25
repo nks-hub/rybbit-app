@@ -123,9 +123,16 @@ class RawEventsResponse {
   final List<RawEvent> data;
   final EventCursor? cursor;
 
-  const RawEventsResponse({required this.data, this.cursor});
+  /// When the server answered, by its own clock. Event timestamps come from
+  /// that clock too, so their age is measured against it, not the phone's.
+  final DateTime? serverTime;
 
-  factory RawEventsResponse.fromJson(Map<String, dynamic> json) {
+  const RawEventsResponse({required this.data, this.cursor, this.serverTime});
+
+  factory RawEventsResponse.fromJson(
+    Map<String, dynamic> json, {
+    DateTime? serverTime,
+  }) {
     final dataList = (json['data'] as List?)
             ?.map((e) => RawEvent.fromJson(e as Map<String, dynamic>))
             .toList() ??
@@ -134,6 +141,7 @@ class RawEventsResponse {
     return RawEventsResponse(
       data: dataList,
       cursor: cursorJson != null ? EventCursor.fromJson(cursorJson) : null,
+      serverTime: serverTime,
     );
   }
 }

@@ -26,8 +26,7 @@ class _SessionCardState extends ConsumerState<SessionCard> {
   bool _expanded = false;
 
   String _relativeTime(String? sessionStart, AppLocalizations l10n) {
-    if (sessionStart == null) return '';
-    final dt = DateTime.tryParse(sessionStart);
+    final dt = parseServerTime(sessionStart);
     if (dt == null) return '';
     final diff = DateTime.now().difference(dt);
     if (diff.inMinutes < 1) return l10n.relativeNow;
@@ -625,7 +624,7 @@ class _MiniTimelineEvent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dt = DateTime.tryParse(event.timestamp);
+    final dt = parseServerTime(event.timestamp);
     final timeStr = dt != null ? DateFormat('HH:mm:ss').format(dt) : '';
 
     Color dotColor;

@@ -163,7 +163,7 @@ class _ReplaySessionCard extends StatelessWidget {
     final flag = countryToFlag(session.country);
     final duration = formatDuration(session.sessionDuration);
 
-    final dt = DateTime.tryParse(session.sessionStart ?? '');
+    final dt = parseServerTime(session.sessionStart);
     final dateStr = dt != null
         ? DateFormat('MMM d, HH:mm', l10n.localeName).format(dt)
         : l10n.unknown;

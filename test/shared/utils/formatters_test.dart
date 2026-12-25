@@ -82,4 +82,37 @@ void main() {
       expect(formatPercentage(0.05), '0.1%');
     });
   });
+
+  group('parseServerTime', () {
+    test('a timestamp without a zone is read as UTC', () {
+      final time = parseServerTime('2026-01-05 14:33:57')!;
+
+      expect(time.isUtc, isFalse);
+      expect(time.toUtc(), DateTime.utc(2026, 1, 5, 14, 33, 57));
+    });
+
+    test('fractions of a second survive', () {
+      expect(
+        parseServerTime('2026-01-05 14:33:57.250')!.toUtc(),
+        DateTime.utc(2026, 1, 5, 14, 33, 57, 250),
+      );
+    });
+
+    test('a timestamp with a zone keeps its instant', () {
+      expect(
+        parseServerTime('2026-01-05T14:33:57+02:00')!.toUtc(),
+        DateTime.utc(2026, 1, 5, 12, 33, 57),
+      );
+      expect(
+        parseServerTime('2026-01-05T14:33:57Z')!.toUtc(),
+        DateTime.utc(2026, 1, 5, 14, 33, 57),
+      );
+    });
+
+    test('null and unreadable text give null', () {
+      expect(parseServerTime(null), isNull);
+      expect(parseServerTime(''), isNull);
+      expect(parseServerTime('yesterday'), isNull);
+    });
+  });
 }

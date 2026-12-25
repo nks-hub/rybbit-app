@@ -1,10 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/network/dio_provider.dart';
 import '../../../core/network/legacy_routes.dart';
 import '../../../shared/models/event.dart';
 import 'models.dart';
+
+/// The `Date` response header, e.g. "Mon, 05 Jan 2026 14:33:57 GMT".
+final _httpDate = DateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", 'en_US');
 
 class EventsRepository {
   final Dio _dio;
@@ -91,7 +95,10 @@ class EventsRepository {
 
     final data = response.data;
     if (data is Map<String, dynamic>) {
-      return RawEventsResponse.fromJson(data);
+      return RawEventsResponse.fromJson(
+        data,
+        serverTime: _httpDate.tryParseUtc(response.headers.value('date') ?? ''),
+      );
     }
     return const RawEventsResponse(data: []);
   }
