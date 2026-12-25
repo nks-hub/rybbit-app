@@ -14,6 +14,20 @@ import '../../../shared/utils/formatters.dart';
 import '../../events/data/events_repository.dart';
 import '../data/analytics_repository.dart';
 
+const _liveEventsWindow = Duration(minutes: 5);
+
+/// Servers before 2.10 ignore `past_minutes_*` on /events and return older
+/// events too. Server timestamps are UTC, usually without a zone suffix.
+List<RawEvent> _insideLiveWindow(List<RawEvent> events) {
+  final cutoff = DateTime.now().toUtc().subtract(_liveEventsWindow);
+  return events.where((event) {
+    var time = DateTime.tryParse(event.timestamp);
+    if (time == null) return true;
+    if (!time.isUtc) time = DateTime.parse('${event.timestamp}Z');
+    return !time.isBefore(cutoff);
+  }).toList();
+}
+
 /// Live view data refreshed periodically.
 class _LiveData {
   final int liveUserCount;
@@ -79,7 +93,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> {
           'time_zone': tz,
         }),
         eventsRepo.getRawEvents(siteId, {
-          'past_minutes_start': '5',
+          'past_minutes_start': '${_liveEventsWindow.inMinutes}',
           'past_minutes_end': '0',
           'time_zone': tz,
           'page_size': '20',
@@ -91,7 +105,8 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> {
           _data = _LiveData(
             liveUserCount: results[0] as int,
             recentOverview: results[1] as Overview,
-            recentEvents: (results[2] as RawEventsResponse).data,
+            recentEvents:
+                _insideLiveWindow((results[2] as RawEventsResponse).data),
             lastUpdated: DateTime.now(),
           );
           _isLoading = false;
