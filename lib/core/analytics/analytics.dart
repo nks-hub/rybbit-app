@@ -3,6 +3,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rybbit_flutter_sdk/rybbit_flutter_sdk.dart';
+// The SDK's public library leaves out the types its own tests use to replace
+// the network, the device lookup and the on-disk queue.
+// ignore_for_file: implementation_imports
+import 'package:rybbit_flutter_sdk/src/services/device_info.dart';
+import 'package:rybbit_flutter_sdk/src/services/http_client.dart';
+import 'package:rybbit_flutter_sdk/src/services/offline_store.dart';
 
 import '../storage/storage_service.dart';
 
@@ -44,13 +50,26 @@ final analyticsEnabledProvider =
 
 /// Starts usage reporting. Touches the network, so callers should not await it
 /// on the startup path — every [AppAnalytics] call is a no-op until it lands.
-Future<void> initAnalytics() async {
+///
+/// The parameters stand in for the server, the device lookup and the on-disk
+/// queue in tests.
+Future<void> initAnalytics({
+  RybbitTransport? transport,
+  DeviceInfoProvider? deviceInfoProvider,
+  OfflineEventStore? offlineStore,
+}) async {
   try {
     await Rybbit.init(
       host: _analyticsHost,
       siteId: _analyticsSiteId,
       autoTrackLifecycle: true,
+      // Crashes go to Sentry. An error's text is free-form and can name the
+      // user's server, which usage statistics must never carry.
+      autoTrackErrors: false,
       debug: kDebugMode,
+      transport: transport,
+      deviceInfoProvider: deviceInfoProvider,
+      offlineStore: offlineStore,
     );
   } catch (e) {
     // Analytics must never be the reason the app fails to start.

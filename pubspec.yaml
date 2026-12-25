@@ -25,6 +25,7 @@ dependencies:
   sentry_flutter: ^9.15.0
   sentry_dio: ^9.15.0
   package_info_plus: ^9.0.0
+  hive: ^2.2.3
   path_provider: ^2.1.5
   url_launcher: ^6.3.2
   rybbit_flutter_sdk: ^0.3.0
