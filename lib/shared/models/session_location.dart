@@ -1,3 +1,5 @@
+import '../utils/json_strings.dart';
+
 /// A session location from the API.
 class SessionLocation {
   final double lat;
@@ -18,8 +20,8 @@ class SessionLocation {
     return SessionLocation(
       lat: (json['lat'] as num?)?.toDouble() ?? 0,
       lon: (json['lon'] as num?)?.toDouble() ?? 0,
-      city: json['city'] as String? ?? '',
-      country: json['country'] as String? ?? '',
+      city: asString(json['city']),
+      country: asString(json['country']),
       count: (json['count'] as num?)?.toInt() ?? 0,
     );
   }

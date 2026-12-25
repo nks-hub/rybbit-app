@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MetricItem {
 
- String get value; String? get title; String? get pathname; int get count; double get percentage; int? get pageviews;@JsonKey(name: 'pageviews_percentage') double? get pageviewsPercentage;@JsonKey(name: 'time_on_page_seconds') double? get timeOnPageSeconds;@JsonKey(name: 'bounce_rate') double? get bounceRate;
+@JsonKey(fromJson: asString) String get value;@JsonKey(fromJson: asStringOrNull) String? get title;@JsonKey(fromJson: asStringOrNull) String? get pathname; int get count; double get percentage; int? get pageviews;@JsonKey(name: 'pageviews_percentage') double? get pageviewsPercentage;@JsonKey(name: 'time_on_page_seconds') double? get timeOnPageSeconds;@JsonKey(name: 'bounce_rate') double? get bounceRate;
 /// Create a copy of MetricItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $MetricItemCopyWith<$Res>  {
   factory $MetricItemCopyWith(MetricItem value, $Res Function(MetricItem) _then) = _$MetricItemCopyWithImpl;
 @useResult
 $Res call({
- String value, String? title, String? pathname, int count, double percentage, int? pageviews,@JsonKey(name: 'pageviews_percentage') double? pageviewsPercentage,@JsonKey(name: 'time_on_page_seconds') double? timeOnPageSeconds,@JsonKey(name: 'bounce_rate') double? bounceRate
+@JsonKey(fromJson: asString) String value,@JsonKey(fromJson: asStringOrNull) String? title,@JsonKey(fromJson: asStringOrNull) String? pathname, int count, double percentage, int? pageviews,@JsonKey(name: 'pageviews_percentage') double? pageviewsPercentage,@JsonKey(name: 'time_on_page_seconds') double? timeOnPageSeconds,@JsonKey(name: 'bounce_rate') double? bounceRate
 });
 
 
@@ -161,7 +161,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String value,  String? title,  String? pathname,  int count,  double percentage,  int? pageviews, @JsonKey(name: 'pageviews_percentage')  double? pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds')  double? timeOnPageSeconds, @JsonKey(name: 'bounce_rate')  double? bounceRate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: asString)  String value, @JsonKey(fromJson: asStringOrNull)  String? title, @JsonKey(fromJson: asStringOrNull)  String? pathname,  int count,  double percentage,  int? pageviews, @JsonKey(name: 'pageviews_percentage')  double? pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds')  double? timeOnPageSeconds, @JsonKey(name: 'bounce_rate')  double? bounceRate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MetricItem() when $default != null:
 return $default(_that.value,_that.title,_that.pathname,_that.count,_that.percentage,_that.pageviews,_that.pageviewsPercentage,_that.timeOnPageSeconds,_that.bounceRate);case _:
@@ -182,7 +182,7 @@ return $default(_that.value,_that.title,_that.pathname,_that.count,_that.percent
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String value,  String? title,  String? pathname,  int count,  double percentage,  int? pageviews, @JsonKey(name: 'pageviews_percentage')  double? pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds')  double? timeOnPageSeconds, @JsonKey(name: 'bounce_rate')  double? bounceRate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: asString)  String value, @JsonKey(fromJson: asStringOrNull)  String? title, @JsonKey(fromJson: asStringOrNull)  String? pathname,  int count,  double percentage,  int? pageviews, @JsonKey(name: 'pageviews_percentage')  double? pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds')  double? timeOnPageSeconds, @JsonKey(name: 'bounce_rate')  double? bounceRate)  $default,) {final _that = this;
 switch (_that) {
 case _MetricItem():
 return $default(_that.value,_that.title,_that.pathname,_that.count,_that.percentage,_that.pageviews,_that.pageviewsPercentage,_that.timeOnPageSeconds,_that.bounceRate);case _:
@@ -202,7 +202,7 @@ return $default(_that.value,_that.title,_that.pathname,_that.count,_that.percent
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String value,  String? title,  String? pathname,  int count,  double percentage,  int? pageviews, @JsonKey(name: 'pageviews_percentage')  double? pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds')  double? timeOnPageSeconds, @JsonKey(name: 'bounce_rate')  double? bounceRate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: asString)  String value, @JsonKey(fromJson: asStringOrNull)  String? title, @JsonKey(fromJson: asStringOrNull)  String? pathname,  int count,  double percentage,  int? pageviews, @JsonKey(name: 'pageviews_percentage')  double? pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds')  double? timeOnPageSeconds, @JsonKey(name: 'bounce_rate')  double? bounceRate)?  $default,) {final _that = this;
 switch (_that) {
 case _MetricItem() when $default != null:
 return $default(_that.value,_that.title,_that.pathname,_that.count,_that.percentage,_that.pageviews,_that.pageviewsPercentage,_that.timeOnPageSeconds,_that.bounceRate);case _:
@@ -217,12 +217,12 @@ return $default(_that.value,_that.title,_that.pathname,_that.count,_that.percent
 @JsonSerializable()
 
 class _MetricItem implements MetricItem {
-  const _MetricItem({required this.value, this.title, this.pathname, this.count = 0, this.percentage = 0, this.pageviews, @JsonKey(name: 'pageviews_percentage') this.pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds') this.timeOnPageSeconds, @JsonKey(name: 'bounce_rate') this.bounceRate});
+  const _MetricItem({@JsonKey(fromJson: asString) required this.value, @JsonKey(fromJson: asStringOrNull) this.title, @JsonKey(fromJson: asStringOrNull) this.pathname, this.count = 0, this.percentage = 0, this.pageviews, @JsonKey(name: 'pageviews_percentage') this.pageviewsPercentage, @JsonKey(name: 'time_on_page_seconds') this.timeOnPageSeconds, @JsonKey(name: 'bounce_rate') this.bounceRate});
   factory _MetricItem.fromJson(Map<String, dynamic> json) => _$MetricItemFromJson(json);
 
-@override final  String value;
-@override final  String? title;
-@override final  String? pathname;
+@override@JsonKey(fromJson: asString) final  String value;
+@override@JsonKey(fromJson: asStringOrNull) final  String? title;
+@override@JsonKey(fromJson: asStringOrNull) final  String? pathname;
 @override@JsonKey() final  int count;
 @override@JsonKey() final  double percentage;
 @override final  int? pageviews;
@@ -263,7 +263,7 @@ abstract mixin class _$MetricItemCopyWith<$Res> implements $MetricItemCopyWith<$
   factory _$MetricItemCopyWith(_MetricItem value, $Res Function(_MetricItem) _then) = __$MetricItemCopyWithImpl;
 @override @useResult
 $Res call({
- String value, String? title, String? pathname, int count, double percentage, int? pageviews,@JsonKey(name: 'pageviews_percentage') double? pageviewsPercentage,@JsonKey(name: 'time_on_page_seconds') double? timeOnPageSeconds,@JsonKey(name: 'bounce_rate') double? bounceRate
+@JsonKey(fromJson: asString) String value,@JsonKey(fromJson: asStringOrNull) String? title,@JsonKey(fromJson: asStringOrNull) String? pathname, int count, double percentage, int? pageviews,@JsonKey(name: 'pageviews_percentage') double? pageviewsPercentage,@JsonKey(name: 'time_on_page_seconds') double? timeOnPageSeconds,@JsonKey(name: 'bounce_rate') double? bounceRate
 });
 
 

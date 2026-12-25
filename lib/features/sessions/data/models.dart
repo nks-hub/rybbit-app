@@ -1,4 +1,5 @@
 import '../../../shared/models/session.dart';
+import '../../../shared/utils/json_strings.dart';
 
 class SessionDetail {
   final AnalyticsSession session;
@@ -51,14 +52,14 @@ class SessionEvent {
 
   factory SessionEvent.fromJson(Map<String, dynamic> json) {
     return SessionEvent(
-      timestamp: json['timestamp'] as String? ?? '',
-      pathname: json['pathname'] as String?,
-      hostname: json['hostname'] as String?,
-      querystring: json['querystring'] as String?,
-      pageTitle: json['page_title'] as String?,
-      referrer: json['referrer'] as String?,
-      type: json['type'] as String? ?? 'pageview',
-      eventName: json['event_name'] as String?,
+      timestamp: asString(json['timestamp']),
+      pathname: asStringOrNull(json['pathname']),
+      hostname: asStringOrNull(json['hostname']),
+      querystring: asStringOrNull(json['querystring']),
+      pageTitle: asStringOrNull(json['page_title']),
+      referrer: asStringOrNull(json['referrer']),
+      type: asStringOrNull(json['type']) ?? 'pageview',
+      eventName: asStringOrNull(json['event_name']),
       properties: json['props']?.toString(),
     );
   }

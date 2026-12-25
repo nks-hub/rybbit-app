@@ -1,3 +1,5 @@
+import '../../../shared/utils/json_strings.dart';
+
 class UserListItem {
   final String userId;
   final String? identifiedUserId;
@@ -19,18 +21,18 @@ class UserListItem {
 
   factory UserListItem.fromJson(Map<String, dynamic> json) {
     return UserListItem(
-      userId: json['user_id'] as String? ?? json['userId'] as String? ?? '',
-      identifiedUserId: json['identified_user_id'] as String? ??
-          json['identifiedUserId'] as String?,
+      userId: asStringOrNull(json['user_id']) ?? asString(json['userId']),
+      identifiedUserId: asStringOrNull(json['identified_user_id']) ??
+          asStringOrNull(json['identifiedUserId']),
       sessionCount: (json['sessions'] as num?)?.toInt() ??
           (json['session_count'] as num?)?.toInt() ??
           (json['sessionCount'] as num?)?.toInt() ??
           0,
       lastSeen:
-          json['last_seen'] as String? ?? json['lastSeen'] as String?,
+          asStringOrNull(json['last_seen']) ?? asStringOrNull(json['lastSeen']),
       traits: json['traits'] as Map<String, dynamic>?,
-      deviceModel: json['device_model'] as String?,
-      appVersion: json['app_version'] as String?,
+      deviceModel: asStringOrNull(json['device_model']),
+      appVersion: asStringOrNull(json['app_version']),
     );
   }
 }
@@ -56,18 +58,18 @@ class UserDetail {
 
   factory UserDetail.fromJson(Map<String, dynamic> json) {
     return UserDetail(
-      userId: json['user_id'] as String? ?? json['userId'] as String? ?? '',
-      identifiedUserId: json['identified_user_id'] as String? ??
-          json['identifiedUserId'] as String?,
+      userId: asStringOrNull(json['user_id']) ?? asString(json['userId']),
+      identifiedUserId: asStringOrNull(json['identified_user_id']) ??
+          asStringOrNull(json['identifiedUserId']),
       sessionCount: (json['sessions'] as num?)?.toInt() ??
           (json['session_count'] as num?)?.toInt() ??
           (json['sessionCount'] as num?)?.toInt() ??
           0,
       lastSeen:
-          json['last_seen'] as String? ?? json['lastSeen'] as String?,
+          asStringOrNull(json['last_seen']) ?? asStringOrNull(json['lastSeen']),
       traits: json['traits'] as Map<String, dynamic>? ?? {},
-      deviceModel: json['device_model'] as String?,
-      appVersion: json['app_version'] as String?,
+      deviceModel: asStringOrNull(json['device_model']),
+      appVersion: asStringOrNull(json['app_version']),
     );
   }
 }
@@ -94,7 +96,7 @@ class TraitKey {
 
   factory TraitKey.fromJson(Map<String, dynamic> json) {
     return TraitKey(
-      key: json['key'] as String? ?? '',
+      key: asString(json['key']),
       userCount: (json['userCount'] as num?)?.toInt() ?? 0,
     );
   }
@@ -108,7 +110,7 @@ class TraitValue {
 
   factory TraitValue.fromJson(Map<String, dynamic> json) {
     return TraitValue(
-      value: json['value'] as String? ?? '',
+      value: asString(json['value']),
       userCount: (json['userCount'] as num?)?.toInt() ?? 0,
     );
   }

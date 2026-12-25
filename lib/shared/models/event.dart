@@ -1,3 +1,5 @@
+import '../utils/json_strings.dart';
+
 class EventName {
   final String eventName;
   final int count;
@@ -9,9 +11,8 @@ class EventName {
 
   factory EventName.fromJson(Map<String, dynamic> json) {
     return EventName(
-      eventName: json['eventName'] as String? ??
-          json['event_name'] as String? ??
-          '',
+      eventName: asStringOrNull(json['eventName']) ??
+          asString(json['event_name']),
       count: (json['count'] as num?)?.toInt() ?? 0,
     );
   }
@@ -63,27 +64,26 @@ class RawEvent {
 
   factory RawEvent.fromJson(Map<String, dynamic> json) {
     return RawEvent(
-      timestamp: json['timestamp'] as String? ?? '',
-      eventName: json['event_name'] as String? ??
-          json['eventName'] as String? ??
-          '',
-      properties: json['properties'] as String?,
-      sessionId: json['session_id'] as String?,
-      userId: json['user_id'] as String?,
-      identifiedUserId: json['identified_user_id'] as String?,
-      pathname: json['pathname'] as String?,
-      querystring: json['querystring'] as String?,
-      hostname: json['hostname'] as String?,
-      pageTitle: json['page_title'] as String?,
-      referrer: json['referrer'] as String?,
-      browser: json['browser'] as String?,
-      operatingSystem: json['operating_system'] as String?,
-      country: json['country'] as String?,
-      city: json['city'] as String?,
-      deviceType: json['device_type'] as String?,
-      type: json['type'] as String? ?? 'pageview',
-      appVersion: json['app_version'] as String?,
-      deviceModel: json['device_model'] as String?,
+      timestamp: asString(json['timestamp']),
+      eventName: asStringOrNull(json['event_name']) ??
+          asString(json['eventName']),
+      properties: asStringOrNull(json['properties']),
+      sessionId: asStringOrNull(json['session_id']),
+      userId: asStringOrNull(json['user_id']),
+      identifiedUserId: asStringOrNull(json['identified_user_id']),
+      pathname: asStringOrNull(json['pathname']),
+      querystring: asStringOrNull(json['querystring']),
+      hostname: asStringOrNull(json['hostname']),
+      pageTitle: asStringOrNull(json['page_title']),
+      referrer: asStringOrNull(json['referrer']),
+      browser: asStringOrNull(json['browser']),
+      operatingSystem: asStringOrNull(json['operating_system']),
+      country: asStringOrNull(json['country']),
+      city: asStringOrNull(json['city']),
+      deviceType: asStringOrNull(json['device_type']),
+      type: asStringOrNull(json['type']) ?? 'pageview',
+      appVersion: asStringOrNull(json['app_version']),
+      deviceModel: asStringOrNull(json['device_model']),
     );
   }
 
@@ -113,7 +113,7 @@ class EventCursor {
   factory EventCursor.fromJson(Map<String, dynamic> json) {
     return EventCursor(
       hasMore: json['hasMore'] as bool? ?? false,
-      oldestTimestamp: json['oldestTimestamp'] as String?,
+      oldestTimestamp: asStringOrNull(json['oldestTimestamp']),
     );
   }
 }

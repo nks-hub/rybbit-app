@@ -1,3 +1,5 @@
+import '../../../shared/utils/json_strings.dart';
+
 class PerformanceTimeSeries {
   final String time;
   final double value;
@@ -10,7 +12,7 @@ class PerformanceTimeSeries {
   factory PerformanceTimeSeries.fromJson(
       Map<String, dynamic> json, String metricKey) {
     return PerformanceTimeSeries(
-      time: json['time'] as String? ?? '',
+      time: asString(json['time']),
       value: (json[metricKey] as num?)?.toDouble() ?? 0.0,
     );
   }
@@ -38,7 +40,7 @@ class PerformanceDimensionItem {
   factory PerformanceDimensionItem.fromJson(
       Map<String, dynamic> json, String dimension) {
     return PerformanceDimensionItem(
-      dimensionValue: json[dimension] as String? ?? '(unknown)',
+      dimensionValue: asStringOrNull(json[dimension]) ?? '(unknown)',
       eventCount: (json['event_count'] as num?)?.toInt() ?? 0,
       lcpP75: (json['lcp_p75'] as num?)?.toDouble() ?? 0,
       clsP75: (json['cls_p75'] as num?)?.toDouble() ?? 0,

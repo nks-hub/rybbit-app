@@ -1,3 +1,5 @@
+import '../../../shared/utils/json_strings.dart';
+
 class FunnelStep {
   final String name;
   final int visitors;
@@ -11,10 +13,9 @@ class FunnelStep {
 
   factory FunnelStep.fromJson(Map<String, dynamic> json) {
     return FunnelStep(
-      name: json['step_name'] as String? ??
-          json['name'] as String? ??
-          json['step'] as String? ??
-          '',
+      name: asStringOrNull(json['step_name']) ??
+          asStringOrNull(json['name']) ??
+          asString(json['step']),
       visitors: (json['visitors'] as num?)?.toInt() ??
           (json['count'] as num?)?.toInt() ??
           0,

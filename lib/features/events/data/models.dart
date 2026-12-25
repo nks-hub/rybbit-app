@@ -1,3 +1,5 @@
+import '../../../shared/utils/json_strings.dart';
+
 class EventBucketItem {
   final String time;
   final String eventName;
@@ -11,10 +13,9 @@ class EventBucketItem {
 
   factory EventBucketItem.fromJson(Map<String, dynamic> json) {
     return EventBucketItem(
-      time: json['time'] as String? ?? '',
-      eventName: json['eventName'] as String? ??
-          json['event_name'] as String? ??
-          '',
+      time: asString(json['time']),
+      eventName: asStringOrNull(json['eventName']) ??
+          asString(json['event_name']),
       eventCount: (json['eventCount'] as num?)?.toInt() ??
           (json['event_count'] as num?)?.toInt() ??
           0,
@@ -58,10 +59,10 @@ class OutboundLink {
 
   factory OutboundLink.fromJson(Map<String, dynamic> json) {
     return OutboundLink(
-      url: json['url'] as String? ?? '',
+      url: asString(json['url']),
       count: (json['count'] as num?)?.toInt() ?? 0,
-      lastClicked: json['lastClicked'] as String? ??
-          json['last_clicked'] as String?,
+      lastClicked: asStringOrNull(json['lastClicked']) ??
+          asStringOrNull(json['last_clicked']),
     );
   }
 }

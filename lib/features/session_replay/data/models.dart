@@ -1,3 +1,5 @@
+import '../../../shared/utils/json_strings.dart';
+
 /// Represents a session replay list item.
 class ReplaySession {
   final String sessionId;
@@ -26,16 +28,16 @@ class ReplaySession {
 
   factory ReplaySession.fromJson(Map<String, dynamic> json) {
     return ReplaySession(
-      sessionId: json['session_id'] as String? ?? '',
-      country: json['country'] as String?,
-      browser: json['browser'] as String?,
-      operatingSystem: json['operating_system'] as String?,
-      deviceType: json['device_type'] as String?,
+      sessionId: asString(json['session_id']),
+      country: asStringOrNull(json['country']),
+      browser: asStringOrNull(json['browser']),
+      operatingSystem: asStringOrNull(json['operating_system']),
+      deviceType: asStringOrNull(json['device_type']),
       sessionDuration: json['session_duration'] as num? ?? 0,
       pageviews: (json['pageviews'] as num?)?.toInt() ?? 0,
-      sessionStart: json['session_start'] as String?,
-      sessionEnd: json['session_end'] as String?,
-      entryPage: json['entry_page'] as String?,
+      sessionStart: asStringOrNull(json['session_start']),
+      sessionEnd: asStringOrNull(json['session_end']),
+      entryPage: asStringOrNull(json['entry_page']),
     );
   }
 }

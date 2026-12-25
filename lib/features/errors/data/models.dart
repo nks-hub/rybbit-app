@@ -1,3 +1,5 @@
+import '../../../shared/utils/json_strings.dart';
+
 class ErrorNameItem {
   final String value;
   final String errorName;
@@ -15,8 +17,8 @@ class ErrorNameItem {
 
   factory ErrorNameItem.fromJson(Map<String, dynamic> json) {
     return ErrorNameItem(
-      value: json['value'] as String? ?? '',
-      errorName: json['errorName'] as String? ?? '',
+      value: asString(json['value']),
+      errorName: asString(json['errorName']),
       count: (json['count'] as num?)?.toInt() ?? 0,
       sessionCount: (json['sessionCount'] as num?)?.toInt() ?? 0,
       percentage: (json['percentage'] as num?)?.toDouble() ?? 0.0,
@@ -57,19 +59,19 @@ class ErrorEventItem {
 
   factory ErrorEventItem.fromJson(Map<String, dynamic> json) {
     return ErrorEventItem(
-      timestamp: json['timestamp'] as String? ?? '',
-      sessionId: json['session_id'] as String?,
-      pathname: json['pathname'] as String?,
-      hostname: json['hostname'] as String?,
-      pageTitle: json['page_title'] as String?,
-      browser: json['browser'] as String?,
-      browserVersion: json['browser_version'] as String?,
-      operatingSystem: json['operating_system'] as String?,
-      deviceType: json['device_type'] as String?,
-      country: json['country'] as String?,
-      city: json['city'] as String?,
-      message: json['message'] as String? ?? '',
-      stack: json['stack'] as String?,
+      timestamp: asString(json['timestamp']),
+      sessionId: asStringOrNull(json['session_id']),
+      pathname: asStringOrNull(json['pathname']),
+      hostname: asStringOrNull(json['hostname']),
+      pageTitle: asStringOrNull(json['page_title']),
+      browser: asStringOrNull(json['browser']),
+      browserVersion: asStringOrNull(json['browser_version']),
+      operatingSystem: asStringOrNull(json['operating_system']),
+      deviceType: asStringOrNull(json['device_type']),
+      country: asStringOrNull(json['country']),
+      city: asStringOrNull(json['city']),
+      message: asString(json['message']),
+      stack: asStringOrNull(json['stack']),
     );
   }
 }

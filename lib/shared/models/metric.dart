@@ -1,14 +1,16 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../utils/json_strings.dart';
+
 part 'metric.freezed.dart';
 part 'metric.g.dart';
 
 @freezed
 abstract class MetricItem with _$MetricItem {
   const factory MetricItem({
-    required String value,
-    String? title,
-    String? pathname,
+    @JsonKey(fromJson: asString) required String value,
+    @JsonKey(fromJson: asStringOrNull) String? title,
+    @JsonKey(fromJson: asStringOrNull) String? pathname,
     @Default(0) int count,
     @Default(0) double percentage,
     int? pageviews,

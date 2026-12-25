@@ -7,9 +7,9 @@ part of 'metric.dart';
 // **************************************************************************
 
 _MetricItem _$MetricItemFromJson(Map<String, dynamic> json) => _MetricItem(
-  value: json['value'] as String,
-  title: json['title'] as String?,
-  pathname: json['pathname'] as String?,
+  value: asString(json['value']),
+  title: asStringOrNull(json['title']),
+  pathname: asStringOrNull(json['pathname']),
   count: (json['count'] as num?)?.toInt() ?? 0,
   percentage: (json['percentage'] as num?)?.toDouble() ?? 0,
   pageviews: (json['pageviews'] as num?)?.toInt(),
