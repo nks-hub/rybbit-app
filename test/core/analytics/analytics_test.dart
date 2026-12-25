@@ -103,7 +103,7 @@ void main() {
   });
 
   tearDown(() async {
-    await Rybbit.reset();
+    await stopAnalytics(storagePath: storage.path);
     await Hive.close();
     await storage.delete(recursive: true);
   });
@@ -118,5 +118,44 @@ void main() {
     expect(Rybbit.isInitialized, isTrue);
     expect(FlutterError.onError, same(flutterHandler));
     expect(PlatformDispatcher.instance.onError, same(platformHandler));
+  });
+
+  test('events queued when analytics is turned off are neither sent nor kept',
+      () async {
+    await start();
+    AppAnalytics.logout();
+
+    await stopAnalytics(storagePath: storage.path);
+
+    expect(server.sent, isEmpty);
+    expect(queue.events, isEmpty);
+  });
+
+  test('turning analytics off deletes the anonymous id and the stored events',
+      () async {
+    final identity = File('${storage.path}/rybbit_identity.hive');
+    final stored = File('${storage.path}/rybbit_offline_events.hive');
+    final box = await Hive.openBox<String>('rybbit_offline_events');
+    await box.put('0', '{}');
+    await box.close();
+    await start();
+    expect(identity.existsSync(), isTrue);
+    expect(stored.existsSync(), isTrue);
+
+    await stopAnalytics(storagePath: storage.path);
+
+    expect(identity.existsSync(), isFalse);
+    expect(stored.existsSync(), isFalse);
+  });
+
+  test('turning analytics back on starts a different anonymous id', () async {
+    await start();
+    final before = Rybbit.instance.getAnonymousId();
+    expect(before, isNotNull);
+
+    await stopAnalytics(storagePath: storage.path);
+    await start();
+
+    expect(Rybbit.instance.getAnonymousId(), isNot(before));
   });
 }
