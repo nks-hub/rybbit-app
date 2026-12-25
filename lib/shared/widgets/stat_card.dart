@@ -6,6 +6,9 @@ class StatCard extends StatelessWidget {
   final String title;
   final String value;
   final double? changePercent;
+
+  /// Colours a decrease as good and an increase as bad.
+  final bool lowerIsBetter;
   final IconData? icon;
   final bool selected;
   final VoidCallback? onTap;
@@ -15,6 +18,7 @@ class StatCard extends StatelessWidget {
     required this.title,
     required this.value,
     this.changePercent,
+    this.lowerIsBetter = false,
     this.icon,
     this.selected = false,
     this.onTap,
@@ -25,6 +29,9 @@ class StatCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isPositive = changePercent != null && changePercent! > 0;
     final isNegative = changePercent != null && changePercent! < 0;
+    final changeColor = isPositive || isNegative
+        ? (isPositive != lowerIsBetter ? AppColors.success : AppColors.error)
+        : theme.textTheme.bodySmall?.color;
 
     return Semantics(
       label: '$title: $value',
@@ -80,11 +87,7 @@ class StatCard extends StatelessWidget {
                                 ? Icons.trending_down
                                 : Icons.trending_flat,
                         size: 14,
-                        color: isPositive
-                            ? AppColors.success
-                            : isNegative
-                                ? AppColors.error
-                                : theme.textTheme.bodySmall?.color,
+                        color: changeColor,
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -94,11 +97,7 @@ class StatCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: isPositive
-                              ? AppColors.success
-                              : isNegative
-                                  ? AppColors.error
-                                  : theme.textTheme.bodySmall?.color,
+                          color: changeColor,
                         ),
                       ),
                     ],

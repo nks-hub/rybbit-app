@@ -342,6 +342,7 @@ class AnalyticsScreen extends ConsumerWidget {
                 title: s.title,
                 value: s.value,
                 changePercent: s.change,
+                lowerIsBetter: s.stat == SelectedStat.bounceRate,
                 selected: selectedStat == s.stat,
                 onTap: () =>
                     ref.read(selectedStatProvider.notifier).set(s.stat),
