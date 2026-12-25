@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/state/current_site_provider.dart';
+import '../../../core/state/time_range_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/models/overview.dart';
@@ -23,16 +24,11 @@ final _heatmapDataProvider =
   final today = DateTime(now.year, now.month, now.day);
   final start = today.subtract(const Duration(days: 27));
   final df = DateFormat('yyyy-MM-dd');
-  final tzOffset = now.timeZoneOffset;
-  final tzSign = tzOffset.isNegative ? '-' : '+';
-  final tzH = tzOffset.inHours.abs().toString().padLeft(2, '0');
-  final tzM = (tzOffset.inMinutes.abs() % 60).toString().padLeft(2, '0');
-  final tz = 'UTC$tzSign$tzH:$tzM';
 
   final params = <String, String>{
     'start_date': df.format(start),
     'end_date': df.format(today),
-    'time_zone': tz,
+    'time_zone': systemTimeZone(),
     'bucket': 'hour',
     ...filterCtrl.toQueryParams(),
   };

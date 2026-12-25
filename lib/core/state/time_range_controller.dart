@@ -10,7 +10,7 @@ import '../../shared/models/time_range.dart';
 /// the POSIX-style `Etc/GMT±N` zones (note the inverted sign: `Etc/GMT-1` is
 /// UTC+1). Sub-hour offsets have no `Etc/GMT` equivalent, so they fall back to
 /// "UTC" — analytics still load, only bucket boundaries align to UTC.
-String _systemTimeZone() {
+String systemTimeZone() {
   final offset = DateTime.now().timeZoneOffset;
   if (offset.inMinutes % 60 != 0) return 'UTC';
   final hours = offset.inHours;
@@ -27,7 +27,7 @@ TimeRange _todayRange() {
     mode: TimeMode.day,
     startDate: today,
     endDate: today,
-    timeZone: _systemTimeZone(),
+    timeZone: systemTimeZone(),
     bucket: TimeBucket.hour,
   );
 }
@@ -43,7 +43,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.day,
       startDate: today,
       endDate: today,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.hour,
     );
   }
@@ -55,7 +55,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.day,
       startDate: yesterday,
       endDate: yesterday,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.hour,
     );
   }
@@ -68,7 +68,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.range,
       startDate: start,
       endDate: today,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.day,
     );
   }
@@ -81,7 +81,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.range,
       startDate: start,
       endDate: today,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.day,
     );
   }
@@ -95,7 +95,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.week,
       startDate: startOfWeek,
       endDate: today,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.day,
     );
   }
@@ -108,7 +108,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.month,
       startDate: startOfMonth,
       endDate: today,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.day,
     );
   }
@@ -121,7 +121,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.year,
       startDate: startOfYear,
       endDate: today,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: TimeBucket.month,
     );
   }
@@ -142,7 +142,7 @@ class TimeRangeController extends Notifier<TimeRange> {
       mode: TimeMode.range,
       startDate: start,
       endDate: end,
-      timeZone: _systemTimeZone(),
+      timeZone: systemTimeZone(),
       bucket: bucket,
     );
   }

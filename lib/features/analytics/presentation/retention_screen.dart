@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/state/current_site_provider.dart';
+import '../../../core/state/time_range_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/models/retention.dart';
@@ -14,15 +15,10 @@ final _retentionProvider = FutureProvider.family
     .autoDispose<RetentionData, ({String siteId, String mode, int range})>(
   (ref, args) async {
     final repo = ref.watch(analyticsRepositoryProvider);
-    final tzOffset = DateTime.now().timeZoneOffset;
-    final tzSign = tzOffset.isNegative ? '-' : '+';
-    final tzH = tzOffset.inHours.abs().toString().padLeft(2, '0');
-    final tzM = (tzOffset.inMinutes.abs() % 60).toString().padLeft(2, '0');
-    final tz = 'UTC$tzSign$tzH:$tzM';
     return repo.getRetention(args.siteId, {
       'mode': args.mode,
       'range': args.range.toString(),
-      'time_zone': tz,
+      'time_zone': systemTimeZone(),
     });
   },
 );

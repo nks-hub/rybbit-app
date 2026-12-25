@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/state/current_site_provider.dart';
+import '../../../core/state/time_range_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/models/event.dart';
@@ -79,11 +80,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> {
       final analyticsRepo = ref.read(analyticsRepositoryProvider);
       final eventsRepo = ref.read(eventsRepositoryProvider);
       final siteId = widget.siteId;
-      final tzOffset = DateTime.now().timeZoneOffset;
-      final tzSign = tzOffset.isNegative ? '-' : '+';
-      final tzH = tzOffset.inHours.abs().toString().padLeft(2, '0');
-      final tzM = (tzOffset.inMinutes.abs() % 60).toString().padLeft(2, '0');
-      final tz = 'UTC$tzSign$tzH:$tzM';
+      final tz = systemTimeZone();
 
       final results = await Future.wait([
         analyticsRepo.getLiveUserCount(siteId),
