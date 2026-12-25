@@ -55,6 +55,16 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   List<Site> _filterAndSort(SitesState sitesState) {
     var sites = List<Site>.from(sitesState.sites);
 
+    // Watched before filtering: the order needs off-screen sites too, and a
+    // search or organization filter must not dispose the counts it hides.
+    final todayUsers = _sortMode == _SortMode.visitors
+        ? {
+            for (final s in sites)
+              s.siteId:
+                  ref.watch(todayUsersProvider(s.siteId.toString())).value ?? 0,
+          }
+        : const <int, int>{};
+
     // Organization filter
     if (_selectedOrgId != null) {
       sites = sites
@@ -78,13 +88,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         sites.sort(
             (a, b) => a.domain.toLowerCase().compareTo(b.domain.toLowerCase()));
       case _SortMode.visitors:
-        sites.sort((a, b) {
-          final aUsers =
-              ref.read(todayUsersProvider(a.siteId.toString())).value ?? 0;
-          final bUsers =
-              ref.read(todayUsersProvider(b.siteId.toString())).value ?? 0;
-          return bUsers.compareTo(aUsers);
-        });
+        sites.sort(
+            (a, b) => todayUsers[b.siteId]!.compareTo(todayUsers[a.siteId]!));
       case _SortMode.liveUsers:
         sites.sort((a, b) {
           final aLive =
