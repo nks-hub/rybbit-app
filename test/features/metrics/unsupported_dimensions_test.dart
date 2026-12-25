@@ -264,6 +264,11 @@ void main() {
 
   testWidgets('metrics screen explains and hides unsupported dimensions',
       (tester) async {
+    // The chip row builds only what fits: at the default 800 px it stops
+    // long before the app dimensions at its end.
+    tester.view.physicalSize = const Size(6000, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     stubMetric('app_version', status: 500);
     final c = container();
 
@@ -276,6 +281,7 @@ void main() {
     final labels = tester
         .widgetList<FilterChip>(find.byType(FilterChip))
         .map((chip) => (chip.label as Text).data);
+    expect(labels, contains('ASN Domain'));
     expect(labels, isNot(contains('App Version')));
     expect(labels, isNot(contains('Device Model')));
   });
