@@ -18,27 +18,30 @@ final authInterceptorProvider = Provider<AuthInterceptor>((ref) {
   return interceptor;
 });
 
-final dioProvider = Provider<Dio>((ref) {
-  final config = ref.watch(appConfigNotifierProvider);
-  final authInterceptor = ref.watch(authInterceptorProvider);
-  final cookieJar = ref.watch(cookieJarProvider);
-  final cacheInterceptor = ref.watch(cacheInterceptorProvider);
-
-  final dio = Dio(
-    BaseOptions(
-      baseUrl: config.baseUrl,
+/// Request defaults for every call to a Rybbit server.
+///
+/// No content type is set here: Dio adds the JSON one to requests that carry
+/// a body, and the server answers 400 to an empty body declared as JSON.
+BaseOptions apiOptions(String baseUrl) => BaseOptions(
+      baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 15),
       // Heavy analytics queries (funnel analysis, journeys, retention,
       // sessions) on high-traffic sites can take well over 15s to compute
       // server-side. Allow ample time so large sites don't time out.
       receiveTimeout: const Duration(seconds: 60),
       headers: {
-        'Content-Type': 'application/json',
         'Accept': 'application/json',
-        if (config.baseUrl.isNotEmpty) 'Origin': config.baseUrl,
+        if (baseUrl.isNotEmpty) 'Origin': baseUrl,
       },
-    ),
-  );
+    );
+
+final dioProvider = Provider<Dio>((ref) {
+  final config = ref.watch(appConfigNotifierProvider);
+  final authInterceptor = ref.watch(authInterceptorProvider);
+  final cookieJar = ref.watch(cookieJarProvider);
+  final cacheInterceptor = ref.watch(cacheInterceptorProvider);
+
+  final dio = Dio(apiOptions(config.baseUrl));
 
   dio.interceptors.addAll([
     cacheInterceptor,
