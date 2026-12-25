@@ -176,7 +176,10 @@ Each feature follows: `data/` (API) → `application/` (state) → `presentation
 |----------|---------|
 | Android | API 24 (7.0 Nougat) |
 | iOS | 13.0 |
-| Backend | Rybbit v1.0+ |
+| Backend | Rybbit 2.6 to 2.10 |
+
+The backend range is what `test/live/server_compat_test.dart` passes against: stock Rybbit 2.6.1, 2.7.0, 2.8.0, 2.9.3 and 2.10.0.
+Organization API keys sign in from Rybbit 2.9. App version and device model are not in stock Rybbit; the app hides them when the server rejects them.
 
 ## Development
 
@@ -199,6 +202,9 @@ flutter analyze
 
 # Tests
 flutter test
+
+# Same repositories against real servers; the test file header describes targets.json
+RYBBIT_COMPAT_TARGETS=targets.json flutter test test/live/server_compat_test.dart
 ```
 
 ### Adding a language
