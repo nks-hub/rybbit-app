@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rybbit_unofficial/core/network/cache_interceptor.dart';
@@ -32,6 +34,21 @@ class _TrackingRequestHandler extends RequestInterceptorHandler {
   @override
   void resolve(Response response, [bool callFollowingResponseInterceptor = false]) {
     resolved = response;
+  }
+}
+
+/// A proxy that gives up on every write: the server may have stored it.
+class _FailingWrites extends CountingAdapter {
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    if (options.method == 'GET') {
+      return super.fetch(options, requestStream, cancelFuture);
+    }
+    return ResponseBody.fromString('', 502);
   }
 }
 
@@ -192,6 +209,36 @@ void main() {
 
       expect(adapter.gets, 2);
       expect(after.data, {'gets': 2});
+    });
+
+    test('a GET repeated after a write the server failed reaches it again',
+        () async {
+      final adapter = _FailingWrites();
+      final dio = Dio(BaseOptions(baseUrl: 'https://rybbit.example.com'))
+        ..httpClientAdapter = adapter
+        ..interceptors.add(interceptor);
+
+      await dio.get('/api/sites/1/config');
+      await expectLater(
+        dio.put('/api/sites/1/config'),
+        throwsA(isA<DioException>()),
+      );
+      await dio.get('/api/sites/1/config');
+
+      expect(adapter.gets, 2);
+    });
+
+    test('a funnel report keeps the cached GET responses', () async {
+      final adapter = CountingAdapter();
+      final dio = Dio(BaseOptions(baseUrl: 'https://rybbit.example.com'))
+        ..httpClientAdapter = adapter
+        ..interceptors.add(interceptor);
+
+      await dio.get('/api/sites/1/goals');
+      await dio.post('/api/sites/1/funnels/analyze');
+      await dio.get('/api/sites/1/goals');
+
+      expect(adapter.gets, 1);
     });
   });
 

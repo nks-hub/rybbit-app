@@ -31,7 +31,7 @@ class CacheInterceptor extends Interceptor {
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
     final request = response.requestOptions;
-    if (request.method != 'GET') {
+    if (_isWrite(request)) {
       // A write can change what any cached read returns.
       _cache.clear();
     } else if (response.statusCode == 200 && _isCacheable(request)) {
@@ -43,7 +43,20 @@ class CacheInterceptor extends Interceptor {
     handler.next(response);
   }
 
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    // A timeout or a proxy error says nothing about whether the server
+    // stored the write.
+    if (_isWrite(err.requestOptions)) _cache.clear();
+    handler.next(err);
+  }
+
   void invalidate() => _cache.clear();
+
+  /// Every request that is not a GET, except the funnel report: it takes
+  /// its steps in a POST body and changes nothing.
+  bool _isWrite(RequestOptions options) =>
+      options.method != 'GET' && !options.uri.path.endsWith('/funnels/analyze');
 
   /// Reads are cached, except those about the present moment: the live
   /// visitor count and any window counted back from now. A screen that
