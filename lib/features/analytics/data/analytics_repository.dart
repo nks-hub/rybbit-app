@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/dio_provider.dart';
+import '../../../core/network/legacy_routes.dart';
 import '../../../shared/models/journey.dart';
 import '../../../shared/models/metric.dart';
 import '../../../shared/models/overview.dart';
@@ -35,8 +36,10 @@ class AnalyticsRepository {
     Map<String, String> params, {
     CancelToken? cancelToken,
   }) async {
-    final response = await _dio.get(
+    final response = await getWithLegacyFallback(
+      _dio,
       '/api/sites/$siteId/overview/time-series',
+      legacyPath: '/api/sites/$siteId/overview-bucketed',
       queryParameters: params,
       cancelToken: cancelToken,
     );
@@ -110,8 +113,10 @@ class AnalyticsRepository {
     Map<String, String> params, {
     CancelToken? cancelToken,
   }) async {
-    final response = await _dio.get(
+    final response = await getWithLegacyFallback(
+      _dio,
       '/api/sites/$siteId/sessions/locations',
+      legacyPath: '/api/sites/$siteId/session-locations',
       queryParameters: params,
       cancelToken: cancelToken,
     );

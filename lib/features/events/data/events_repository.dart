@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/dio_provider.dart';
+import '../../../core/network/legacy_routes.dart';
 import '../../../shared/models/event.dart';
 import 'models.dart';
 
@@ -100,8 +101,10 @@ class EventsRepository {
     String siteId,
     Map<String, String> params,
   ) async {
-    final response = await _dio.get(
+    final response = await getWithLegacyFallback(
+      _dio,
       '/api/sites/$siteId/events/time-series',
+      legacyPath: '/api/sites/$siteId/events/bucketed',
       queryParameters: params,
     );
 

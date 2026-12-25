@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/dio_provider.dart';
+import '../../../core/network/legacy_routes.dart';
 import 'models.dart';
 
 class ErrorsRepository {
@@ -14,8 +15,10 @@ class ErrorsRepository {
     String siteId,
     Map<String, String> params,
   ) async {
-    final response = await _dio.get(
+    final response = await getWithLegacyFallback(
+      _dio,
       '/api/sites/$siteId/errors/names',
+      legacyPath: '/api/sites/$siteId/error-names',
       queryParameters: params,
     );
 
@@ -43,8 +46,10 @@ class ErrorsRepository {
       ...?params,
     };
 
-    final response = await _dio.get(
+    final response = await getWithLegacyFallback(
+      _dio,
       '/api/sites/$siteId/errors/events',
+      legacyPath: '/api/sites/$siteId/error-events',
       queryParameters: queryParams,
     );
 
