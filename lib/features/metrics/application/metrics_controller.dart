@@ -9,7 +9,7 @@ import '../../../core/state/time_range_controller.dart';
 import '../../../features/analytics/data/analytics_repository.dart';
 import '../../../shared/models/filter.dart';
 import '../../../shared/models/metric.dart';
-import 'app_dimension_support.dart';
+import 'optional_dimensions.dart';
 
 class MetricsKey {
   final String siteId;
@@ -140,9 +140,9 @@ class MetricsController
 
   Future<MetricsState> _loadData(MetricsKey key, {required int page}) async {
     _cancelToken?.cancel();
-    final isAppDimension = appDimensionParameters.contains(key.parameter);
+    final group = OptionalDimensions.of(key.parameter);
     const unsupported = MetricsState(hasMore: false, unsupported: true);
-    if (isAppDimension && !ref.read(appDimensionsSupportedProvider)) {
+    if (ref.read(unsupportedDimensionsProvider).contains(group)) {
       return unsupported;
     }
     _cancelToken = CancelToken();
@@ -165,12 +165,14 @@ class MetricsController
           cancelToken: token);
     } on DioException catch (e) {
       final status = e.response?.statusCode;
-      if (!isAppDimension || (status != 400 && status != 500)) rethrow;
+      if (group == null || (status != 400 && status != 500)) rethrow;
       ref
-          .read(serversWithoutAppDimensionsProvider.notifier)
-          .add(ref.read(appConfigNotifierProvider).baseUrl);
-      ref.read(filterControllerProvider.notifier).removeParameters(
-          {FilterParameter.appVersion, FilterParameter.deviceModel});
+          .read(missingDimensionsProvider.notifier)
+          .add(ref.read(appConfigNotifierProvider).baseUrl, group);
+      if (group == OptionalDimensions.app) {
+        ref.read(filterControllerProvider.notifier).removeParameters(
+            {FilterParameter.appVersion, FilterParameter.deviceModel});
+      }
       return unsupported;
     }
 

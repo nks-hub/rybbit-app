@@ -9,7 +9,7 @@ import '../../../shared/utils/formatters.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../../../core/state/filter_controller.dart';
-import '../application/app_dimension_support.dart';
+import '../application/optional_dimensions.dart';
 import '../application/metrics_controller.dart';
 import 'widgets/metric_list_item.dart';
 
@@ -206,14 +206,11 @@ class _MetricsScreenState extends ConsumerState<MetricsScreen> {
     final isMobile = ref.watch(currentSiteIsMobileProvider);
 
     final domain = ref.watch(currentSiteDomainProvider);
-    final appDimensions = ref.watch(appDimensionsSupportedProvider);
+    final unsupported = ref.watch(unsupportedDimensionsProvider);
     final availableTypes = MetricType.values.where((t) {
       if (isMobile && t.isWebOnly) return false;
       if (!isMobile && t.isMobileOnly) return false;
-      if (!appDimensions && appDimensionParameters.contains(t.parameter)) {
-        return false;
-      }
-      return true;
+      return !unsupported.contains(OptionalDimensions.of(t.parameter));
     }).toList();
 
     return Scaffold(

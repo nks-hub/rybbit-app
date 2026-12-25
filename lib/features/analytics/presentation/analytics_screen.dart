@@ -14,7 +14,7 @@ import '../../../shared/widgets/time_range_picker.dart';
 import '../../../shared/widgets/time_series_chart.dart';
 import '../../../core/state/current_site_provider.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../metrics/application/app_dimension_support.dart';
+import '../../metrics/application/optional_dimensions.dart';
 import '../application/analytics_controller.dart';
 import '../../../core/state/filter_controller.dart';
 import '../../../core/state/time_range_controller.dart';

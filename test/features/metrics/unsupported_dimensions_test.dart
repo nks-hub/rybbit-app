@@ -9,7 +9,7 @@ import 'package:rybbit_unofficial/core/state/filter_controller.dart';
 import 'package:rybbit_unofficial/core/storage/storage_service.dart';
 import 'package:rybbit_unofficial/features/analytics/data/analytics_repository.dart';
 import 'package:rybbit_unofficial/features/analytics/presentation/analytics_screen.dart';
-import 'package:rybbit_unofficial/features/metrics/application/app_dimension_support.dart';
+import 'package:rybbit_unofficial/features/metrics/application/optional_dimensions.dart';
 import 'package:rybbit_unofficial/features/metrics/application/metrics_controller.dart';
 import 'package:rybbit_unofficial/features/metrics/presentation/metrics_screen.dart';
 import 'package:rybbit_unofficial/l10n/app_localizations.dart';
@@ -120,6 +120,44 @@ void main() {
     expect(c.read(appDimensionsSupportedProvider), isTrue);
   });
 
+  test('a rejected network dimension hides only the network group', () async {
+    stubMetric('asn_org', status: 500);
+    final c = container();
+    final filters = c.read(filterControllerProvider.notifier)
+      ..addFilter(_appFilter);
+
+    final state = await load(c, 'asn_org');
+    await Future<void>.delayed(Duration.zero);
+
+    expect(state.unsupported, isTrue);
+    expect(c.read(unsupportedDimensionsProvider), {OptionalDimensions.network});
+    expect(c.read(appDimensionsSupportedProvider), isTrue);
+    expect(filters.state, [_appFilter]);
+    expect((await load(c, 'vpn')).unsupported, isTrue);
+    verifyNever(() => repo.getMetric(any(), 'vpn', any(),
+        cancelToken: any(named: 'cancelToken')));
+  });
+
+  test('every dimension is a server parameter or belongs to an optional group',
+      () {
+    // FilterParameter in Rybbit's shared/src/filters.ts, 2.6 to 2.10.
+    const serverParameters = {
+      'browser', 'operating_system', 'language', 'country', 'region', 'city',
+      'device_type', 'referrer', 'hostname', 'pathname', 'page_title',
+      'querystring', 'event_name', 'channel', 'utm_source', 'utm_medium',
+      'utm_campaign', 'utm_term', 'utm_content', 'entry_page', 'exit_page',
+      'dimensions', 'browser_version', 'operating_system_version', 'user_id',
+      'lat', 'lon', 'timezone', 'tag',
+    };
+    final unknown = [
+      for (final type in MetricType.values)
+        if (!serverParameters.contains(type.parameter) &&
+            OptionalDimensions.of(type.parameter) == null)
+          type.parameter,
+    ];
+    expect(unknown, isEmpty);
+  });
+
   test('switching site clears filters, re-selecting the same one keeps them', () {
     final c = container();
     final site = c.read(currentSiteIdProvider.notifier)..set('1');
@@ -174,7 +212,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('App Versions'), findsOneWidget);
 
-    c.read(serversWithoutAppDimensionsProvider.notifier).add('');
+    c.read(missingDimensionsProvider.notifier).add('', OptionalDimensions.app);
     await tester.pumpAndSettle();
     expect(find.text('App Versions'), findsNothing);
   });
