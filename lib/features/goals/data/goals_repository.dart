@@ -54,7 +54,8 @@ class GoalsRepository {
   ) async {
     final response = await _dio.put(
       '/api/sites/$siteId/goals/$goalId',
-      data: body,
+      // Rybbit 2.6 reads the ids from the body, newer servers strip them.
+      data: {...body, 'goalId': goalId, 'siteId': int.tryParse(siteId)},
     );
     final data = response.data;
     if (data is Map<String, dynamic>) {
