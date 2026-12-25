@@ -233,6 +233,7 @@ class _Sparkline extends StatelessWidget {
               ),
               isCurved: true,
               curveSmoothness: 0.3,
+              preventCurveOverShooting: true,
               color: color,
               barWidth: 2.0,
               isStrokeCapRound: true,

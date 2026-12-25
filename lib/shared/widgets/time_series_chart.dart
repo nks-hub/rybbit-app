@@ -45,7 +45,6 @@ class TimeSeriesChart extends StatelessWidget {
           gridData: FlGridData(
             show: true,
             drawVerticalLine: false,
-            horizontalInterval: maxY > 0 ? maxY / 4 : 1,
             getDrawingHorizontalLine: (value) => FlLine(
               color: theme.dividerTheme.color?.withValues(alpha: 0.3) ??
                   theme.disabledColor.withValues(alpha: 0.2),
@@ -159,6 +158,7 @@ class TimeSeriesChart extends StatelessWidget {
       ),
       isCurved: true,
       curveSmoothness: 0.25,
+      preventCurveOverShooting: true,
       color: color,
       barWidth: 2.5,
       isStrokeCapRound: true,
@@ -186,6 +186,7 @@ class TimeSeriesChart extends StatelessWidget {
       ),
       isCurved: true,
       curveSmoothness: 0.25,
+      preventCurveOverShooting: true,
       color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
       barWidth: 1.5,
       isStrokeCapRound: true,
