@@ -724,5 +724,6 @@
   "sdkInfo": "设备信息",
   "eventTypeScreenview": "屏幕浏览",
   "notSupportedByServer": "此服务器不支持",
-  "goalTypeReadOnly": "此类型的目标只能在 Rybbit 控制台中编辑"
+  "goalTypeReadOnly": "此类型的目标只能在 Rybbit 控制台中编辑",
+  "orgApiKeyRejected": "服务器拒绝了此组织 API 密钥。组织密钥需要 Rybbit 2.9 或更高版本。在旧版本服务器上请使用个人 API 密钥。"
 }

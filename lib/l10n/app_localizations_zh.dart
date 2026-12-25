@@ -1372,4 +1372,8 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get goalTypeReadOnly => '此类型的目标只能在 Rybbit 控制台中编辑';
+
+  @override
+  String get orgApiKeyRejected =>
+      '服务器拒绝了此组织 API 密钥。组织密钥需要 Rybbit 2.9 或更高版本。在旧版本服务器上请使用个人 API 密钥。';
 }

@@ -1372,4 +1372,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get goalTypeReadOnly => 'このタイプの目標は Rybbit のダッシュボードでのみ編集できます';
+
+  @override
+  String get orgApiKeyRejected =>
+      'サーバーがこの組織の API キーを拒否しました。組織キーには Rybbit 2.9 以降が必要です。古いサーバーでは個人の API キーを使用してください。';
 }

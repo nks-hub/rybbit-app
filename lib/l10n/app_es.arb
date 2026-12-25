@@ -724,5 +724,6 @@
   "sdkInfo": "Información del dispositivo",
   "eventTypeScreenview": "Vista de pantalla",
   "notSupportedByServer": "Este servidor no lo admite",
-  "goalTypeReadOnly": "Este tipo de objetivo solo se puede editar en el panel de Rybbit"
+  "goalTypeReadOnly": "Este tipo de objetivo solo se puede editar en el panel de Rybbit",
+  "orgApiKeyRejected": "El servidor ha rechazado esta clave API de organización. Las claves de organización requieren Rybbit 2.9 o posterior. En servidores anteriores, usa una clave API personal."
 }

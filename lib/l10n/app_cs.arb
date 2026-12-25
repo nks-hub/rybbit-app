@@ -724,5 +724,6 @@
   "appBadge": "Aplikace",
   "eventTypeScreenview": "Zobrazení obrazovky",
   "notSupportedByServer": "Tento server to nepodporuje",
-  "goalTypeReadOnly": "Tento typ cíle lze upravit jen ve webovém rozhraní Rybbit"
+  "goalTypeReadOnly": "Tento typ cíle lze upravit jen ve webovém rozhraní Rybbit",
+  "orgApiKeyRejected": "Server tento organizační API klíč odmítl. Organizační klíče vyžadují Rybbit 2.9 nebo novější. Na starším serveru použijte osobní API klíč."
 }

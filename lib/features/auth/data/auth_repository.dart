@@ -3,6 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/dio_provider.dart';
 
+/// A server answered 401 to an organization API key. Rybbit before 2.9 cannot
+/// sign in with those.
+class OrgApiKeyRejectedException implements Exception {
+  const OrgApiKeyRejectedException();
+}
+
 class AuthRepository {
   final Dio _dio;
 
@@ -49,6 +55,12 @@ class AuthRepository {
       }
       return null;
     } on DioException catch (e) {
+      final sent = e.requestOptions.headers['Authorization'];
+      if (e.response?.statusCode == 401 &&
+          sent is String &&
+          sent.startsWith('Bearer rb_org_')) {
+        throw const OrgApiKeyRejectedException();
+      }
       if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
         return null;
       }

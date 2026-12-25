@@ -2659,6 +2659,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This goal type can only be edited in the Rybbit dashboard'**
   String get goalTypeReadOnly;
+
+  /// No description provided for @orgApiKeyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected this organization API key. Organization keys need Rybbit 2.9 or newer. On older servers, use a personal API key.'**
+  String get orgApiKeyRejected;
 }
 
 class _AppLocalizationsDelegate

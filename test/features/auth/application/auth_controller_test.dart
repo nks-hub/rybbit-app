@@ -195,6 +195,19 @@ void main() {
   });
 
   group('AuthController.loginWithApiKey', () {
+    test('rejected organization key has its own error', () async {
+      when(() => mockRepo.verifyApiKey())
+          .thenThrow(const OrgApiKeyRejectedException());
+      container = _makeContainer(mockRepo, mockStorage);
+
+      await container
+          .read(authControllerProvider.notifier)
+          .loginWithApiKey('https://example.com', 'rb_org_example');
+
+      expect(container.read(authControllerProvider).error,
+          AuthController.orgApiKeyRejectedError);
+    });
+
     test('null from verifyApiKey → invalidApiKeyError', () async {
       container = _makeContainer(mockRepo, mockStorage);
 

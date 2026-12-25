@@ -1389,4 +1389,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get goalTypeReadOnly =>
       'Este tipo de meta só pode ser editado no painel do Rybbit';
+
+  @override
+  String get orgApiKeyRejected =>
+      'O servidor rejeitou esta chave de API da organização. As chaves de organização exigem o Rybbit 2.9 ou mais recente. Em servidores antigos, use uma chave de API pessoal.';
 }

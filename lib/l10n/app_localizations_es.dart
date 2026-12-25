@@ -1389,4 +1389,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goalTypeReadOnly =>
       'Este tipo de objetivo solo se puede editar en el panel de Rybbit';
+
+  @override
+  String get orgApiKeyRejected =>
+      'El servidor ha rechazado esta clave API de organización. Las claves de organización requieren Rybbit 2.9 o posterior. En servidores anteriores, usa una clave API personal.';
 }

@@ -724,5 +724,6 @@
   "sdkInfo": "Geräteinformationen",
   "eventTypeScreenview": "Bildschirmaufruf",
   "notSupportedByServer": "Wird von diesem Server nicht unterstützt",
-  "goalTypeReadOnly": "Dieser Zieltyp kann nur im Rybbit-Dashboard bearbeitet werden"
+  "goalTypeReadOnly": "Dieser Zieltyp kann nur im Rybbit-Dashboard bearbeitet werden",
+  "orgApiKeyRejected": "Der Server hat diesen API-Schlüssel der Organisation abgelehnt. Organisationsschlüssel erfordern Rybbit 2.9 oder neuer. Verwenden Sie auf älteren Servern einen persönlichen API-Schlüssel."
 }

@@ -1395,4 +1395,8 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get goalTypeReadOnly =>
       'Tento typ cíle lze upravit jen ve webovém rozhraní Rybbit';
+
+  @override
+  String get orgApiKeyRejected =>
+      'Server tento organizační API klíč odmítl. Organizační klíče vyžadují Rybbit 2.9 nebo novější. Na starším serveru použijte osobní API klíč.';
 }

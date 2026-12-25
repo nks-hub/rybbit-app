@@ -396,6 +396,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         return l10n.connectionFailed;
       case AuthController.invalidApiKeyError:
         return l10n.invalidApiKey;
+      case AuthController.orgApiKeyRejectedError:
+        return l10n.orgApiKeyRejected;
       case AuthController.connectionFailedApiKeyError:
         return l10n.connectionFailedApiKey;
       case AuthController.unexpectedError:

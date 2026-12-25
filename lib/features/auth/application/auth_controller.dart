@@ -43,6 +43,7 @@ class AuthController extends Notifier<AuthState> {
   static const invalidApiKeyError = 'err:invalid_api_key';
   static const connectionFailedApiKeyError = 'err:connection_failed_api_key';
   static const unexpectedError = 'err:unexpected';
+  static const orgApiKeyRejectedError = 'err:org_api_key_rejected';
   static const rateLimitedErrorPrefix = 'rateLimited:';
 
   int _failedAttempts = 0;
@@ -176,6 +177,13 @@ class AuthController extends Notifier<AuthState> {
       AppAnalytics.loginSucceeded(
         connection: _connectionKind(serverUrl),
         method: 'api_key',
+      );
+    } on OrgApiKeyRejectedException {
+      AppAnalytics.loginFailed('server_rejected');
+      state = state.copyWith(
+        status: AuthStatus.unauthenticated,
+        isLoading: false,
+        error: orgApiKeyRejectedError,
       );
     } on DioException catch (e) {
       AppAnalytics.loginFailed('server_rejected');
