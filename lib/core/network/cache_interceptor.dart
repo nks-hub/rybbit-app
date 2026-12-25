@@ -30,7 +30,10 @@ class CacheInterceptor extends Interceptor {
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    if (response.requestOptions.method == 'GET' && response.statusCode == 200) {
+    if (response.requestOptions.method != 'GET') {
+      // A write can change what any cached read returns.
+      _cache.clear();
+    } else if (response.statusCode == 200) {
       final key = _cacheKey(response.requestOptions);
       _cache[key] =
           _CacheEntry(data: response.data, expiry: DateTime.now().add(_defaultTtl));

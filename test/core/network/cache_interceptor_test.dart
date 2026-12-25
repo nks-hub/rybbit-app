@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rybbit_unofficial/core/network/cache_interceptor.dart';
@@ -48,6 +51,30 @@ Response<T> _response<T>(T data, RequestOptions options, {int statusCode = 200})
     statusCode: statusCode,
     requestOptions: options,
   );
+}
+
+/// Answers every GET with the number of GETs seen so far.
+class _CountingAdapter implements HttpClientAdapter {
+  int gets = 0;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    if (options.method == 'GET') gets++;
+    return ResponseBody.fromString(
+      jsonEncode({'gets': gets}),
+      200,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 void main() {
@@ -153,6 +180,43 @@ void main() {
       interceptor.onRequest(getOptions, reqHandler);
 
       expect(reqHandler.resolved, isNull);
+    });
+  });
+
+  group('CacheInterceptor after a write', () {
+    test('a POST response drops the cached GET responses', () {
+      final list = _getOptions('/api/sites/1/goals');
+      interceptor.onResponse(_response(<dynamic>[], list), _TrackingHandler());
+
+      final write = RequestOptions(path: '/api/sites/1/goals', method: 'POST');
+      final writeHandler = _TrackingHandler();
+      interceptor.onResponse(
+        _response({'goalId': 1}, write, statusCode: 201),
+        writeHandler,
+      );
+
+      expect(writeHandler.nexted, isNotNull);
+      final reqHandler = _TrackingRequestHandler();
+      interceptor.onRequest(list, reqHandler);
+      expect(reqHandler.resolved, isNull);
+      expect(reqHandler.nexted, same(list));
+    });
+
+    test('a GET repeated after a DELETE reaches the server again', () async {
+      final adapter = _CountingAdapter();
+      final dio = Dio(BaseOptions(baseUrl: 'https://rybbit.example.com'))
+        ..httpClientAdapter = adapter
+        ..interceptors.add(interceptor);
+
+      await dio.get('/api/sites/1/goals');
+      await dio.get('/api/sites/1/goals');
+      expect(adapter.gets, 1);
+
+      await dio.delete('/api/sites/1/goals/7');
+      final after = await dio.get('/api/sites/1/goals');
+
+      expect(adapter.gets, 2);
+      expect(after.data, {'gets': 2});
     });
   });
 
