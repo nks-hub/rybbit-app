@@ -253,11 +253,12 @@ class _ReplaySessionCard extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text(
-                      l10n.nPages(session.pageviews),
-                      style:
-                          theme.textTheme.bodySmall?.copyWith(fontSize: 11),
-                    ),
+                    if (session.pageviews != null)
+                      Text(
+                        l10n.nPages(session.pageviews!),
+                        style:
+                            theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+                      ),
                   ],
                 ),
               ],

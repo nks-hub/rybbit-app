@@ -8,7 +8,7 @@ class ReplaySession {
   final String? operatingSystem;
   final String? deviceType;
   final num sessionDuration;
-  final int pageviews;
+  final int? pageviews;
   final String? sessionStart;
   final String? sessionEnd;
   final String? entryPage;
@@ -20,24 +20,29 @@ class ReplaySession {
     this.operatingSystem,
     this.deviceType,
     this.sessionDuration = 0,
-    this.pageviews = 0,
+    this.pageviews,
     this.sessionStart,
     this.sessionEnd,
     this.entryPage,
   });
 
   factory ReplaySession.fromJson(Map<String, dynamic> json) {
+    final durationMs = json['duration_ms'] as num?;
+
     return ReplaySession(
       sessionId: asString(json['session_id']),
       country: asStringOrNull(json['country']),
       browser: asStringOrNull(json['browser']),
       operatingSystem: asStringOrNull(json['operating_system']),
       deviceType: asStringOrNull(json['device_type']),
-      sessionDuration: json['session_duration'] as num? ?? 0,
-      pageviews: (json['pageviews'] as num?)?.toInt() ?? 0,
-      sessionStart: asStringOrNull(json['session_start']),
-      sessionEnd: asStringOrNull(json['session_end']),
-      entryPage: asStringOrNull(json['entry_page']),
+      sessionDuration: durationMs != null
+          ? durationMs / 1000
+          : json['session_duration'] as num? ?? 0,
+      pageviews: (json['pageviews'] as num?)?.toInt(),
+      sessionStart:
+          asStringOrNull(json['start_time'] ?? json['session_start']),
+      sessionEnd: asStringOrNull(json['end_time'] ?? json['session_end']),
+      entryPage: asStringOrNull(json['page_url'] ?? json['entry_page']),
     );
   }
 }
