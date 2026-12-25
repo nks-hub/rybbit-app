@@ -195,6 +195,48 @@ void main() {
     });
   });
 
+  group('CacheInterceptor with questions about now', () {
+    late CountingAdapter adapter;
+    late Dio dio;
+
+    setUp(() {
+      adapter = CountingAdapter();
+      dio = Dio(BaseOptions(baseUrl: 'https://rybbit.example.com'))
+        ..httpClientAdapter = adapter
+        ..interceptors.add(interceptor);
+    });
+
+    test('a repeated live user count reaches the server again', () async {
+      await dio.get('/api/sites/1/live-user-count');
+      final second = await dio.get('/api/sites/1/live-user-count');
+
+      expect(second.data, {'gets': 2});
+    });
+
+    test('a repeated request for the last minutes reaches the server again',
+        () async {
+      const lastFiveMinutes = {
+        'past_minutes_start': '5',
+        'past_minutes_end': '0',
+      };
+      await dio.get('/api/sites/1/events', queryParameters: lastFiveMinutes);
+      final second = await dio.get('/api/sites/1/events',
+          queryParameters: lastFiveMinutes);
+
+      expect(second.data, {'gets': 2});
+    });
+
+    test('a repeated request for fixed dates is answered from the cache',
+        () async {
+      const oneDay = {'start_date': '2026-03-01', 'end_date': '2026-03-01'};
+      await dio.get('/api/sites/1/overview', queryParameters: oneDay);
+      final second =
+          await dio.get('/api/sites/1/overview', queryParameters: oneDay);
+
+      expect(second.data, {'gets': 1});
+    });
+  });
+
   group('CacheInterceptor.invalidate', () {
     test('clears all cached entries', () {
       final options = _getOptions('/api/data');

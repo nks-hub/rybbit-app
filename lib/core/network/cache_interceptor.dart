@@ -8,7 +8,7 @@ class CacheInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    if (options.method != 'GET') {
+    if (!_isCacheable(options)) {
       handler.next(options);
       return;
     }
@@ -30,11 +30,12 @@ class CacheInterceptor extends Interceptor {
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    if (response.requestOptions.method != 'GET') {
+    final request = response.requestOptions;
+    if (request.method != 'GET') {
       // A write can change what any cached read returns.
       _cache.clear();
-    } else if (response.statusCode == 200) {
-      final key = _cacheKey(response.requestOptions);
+    } else if (response.statusCode == 200 && _isCacheable(request)) {
+      final key = _cacheKey(request);
       _cache[key] =
           _CacheEntry(data: response.data, expiry: DateTime.now().add(_defaultTtl));
       _evictOldest();
@@ -43,6 +44,16 @@ class CacheInterceptor extends Interceptor {
   }
 
   void invalidate() => _cache.clear();
+
+  /// Reads are cached, except those about the present moment: the live
+  /// visitor count and any window counted back from now. A screen that
+  /// polls them would show its first answer until the entry expires.
+  bool _isCacheable(RequestOptions options) {
+    if (options.method != 'GET') return false;
+    final uri = options.uri;
+    return !uri.path.endsWith('/live-user-count') &&
+        !uri.queryParameters.containsKey('past_minutes_start');
+  }
 
   String _cacheKey(RequestOptions options) => '${options.uri}';
 
