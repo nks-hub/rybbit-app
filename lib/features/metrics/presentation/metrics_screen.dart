@@ -22,7 +22,7 @@ enum MetricType {
   browser('browser', Icons.web),
   browserVersion('browser_version', Icons.web),
   operatingSystem('operating_system', Icons.computer),
-  osVersion('os_version', Icons.computer),
+  osVersion('operating_system_version', Icons.computer),
   deviceType('device_type', Icons.devices),
   dimensions('dimensions', Icons.aspect_ratio),
   language('language', Icons.translate),
