@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/models/retention.dart';
 import '../../../shared/utils/formatters.dart';
 import '../data/analytics_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 final _retentionProvider = FutureProvider.family
     .autoDispose<RetentionData, ({String siteId, String mode, int range})>(
@@ -160,7 +161,7 @@ class _RetentionScreenState extends ConsumerState<RetentionScreen> {
                     ),
                   );
                 }
-                return RefreshIndicator(
+                return UncachedRefreshIndicator(
                   onRefresh: () async =>
                       ref.invalidate(_retentionProvider(args)),
                   child: _RetentionTable(data: data, mode: _mode),

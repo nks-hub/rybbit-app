@@ -15,6 +15,7 @@ import '../application/sites_controller.dart';
 import '../application/sparkline_provider.dart';
 import '../data/sites_repository.dart';
 import 'widgets/site_card.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 enum _SortMode { alphabetical, visitors, liveUsers, organization }
 
@@ -446,7 +447,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             );
           }
 
-          return RefreshIndicator(
+          return UncachedRefreshIndicator(
             onRefresh: () async {
               await ref.read(sitesControllerProvider.notifier).refresh();
               await ref

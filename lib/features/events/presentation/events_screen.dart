@@ -15,6 +15,7 @@ import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/time_series_chart.dart';
 import '../data/events_repository.dart';
 import '../data/models.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for event names list.
 final _eventNamesProvider = FutureProvider.family<List<EventName>, String>((ref, siteId) async {
@@ -196,7 +197,7 @@ class EventsScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
         ),
       ),
-      body: RefreshIndicator(
+      body: UncachedRefreshIndicator(
         onRefresh: () async {
           ref.invalidate(_eventNamesProvider(siteId));
           ref.invalidate(_eventBucketedProvider(siteId));

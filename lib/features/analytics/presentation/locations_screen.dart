@@ -9,6 +9,7 @@ import '../../../shared/utils/formatters.dart';
 import '../../../core/state/filter_controller.dart';
 import '../../../core/state/time_range_controller.dart';
 import '../data/analytics_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 final _locationsProvider = FutureProvider.family
     .autoDispose<List<SessionLocation>, String>(
@@ -120,7 +121,7 @@ class LocationsScreen extends ConsumerWidget {
           final totalSessions =
               locations.fold<int>(0, (s, l) => s + l.count);
 
-          return RefreshIndicator(
+          return UncachedRefreshIndicator(
             onRefresh: () async =>
                 ref.invalidate(_locationsProvider(siteId)),
             child: ListView(

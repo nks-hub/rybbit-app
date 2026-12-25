@@ -12,6 +12,7 @@ import '../../../shared/utils/formatters.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../data/errors_repository.dart';
 import '../data/models.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for error names list.
 final _errorNamesProvider = FutureProvider.family<List<ErrorNameItem>, String>((ref, siteId) async {
@@ -72,7 +73,7 @@ class _ErrorsScreenState extends ConsumerState<ErrorsScreen> {
           onPressed: () => context.pop(),
         ),
       ),
-      body: RefreshIndicator(
+      body: UncachedRefreshIndicator(
         onRefresh: () async {
           ref.invalidate(_errorNamesProvider(widget.siteId));
           setState(() => _expandedErrorMessage = null);

@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/utils/formatters.dart';
 import '../data/models.dart';
 import '../data/users_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 final _traitKeysProvider =
     FutureProvider.family.autoDispose<List<TraitKey>, String>(
@@ -106,7 +107,7 @@ class UserTraitsScreen extends ConsumerWidget {
             );
           }
 
-          return RefreshIndicator(
+          return UncachedRefreshIndicator(
             onRefresh: () async =>
                 ref.invalidate(_traitKeysProvider(siteId)),
             child: ListView.builder(

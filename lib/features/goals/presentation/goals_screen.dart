@@ -10,6 +10,7 @@ import '../../../shared/utils/formatters.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../data/goals_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for goals list with conversion stats.
 final _goalsProvider =
@@ -61,7 +62,7 @@ class GoalsScreen extends ConsumerWidget {
             );
           }
 
-          return RefreshIndicator(
+          return UncachedRefreshIndicator(
             onRefresh: () async {
               ref.invalidate(_goalsProvider(siteId));
             },

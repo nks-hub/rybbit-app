@@ -11,6 +11,7 @@ import '../../../shared/utils/formatters.dart';
 import '../../../shared/utils/user_display_name.dart';
 import '../application/sessions_controller.dart';
 import '../data/models.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 class SessionDetailScreen extends ConsumerStatefulWidget {
   final String siteId;
@@ -113,7 +114,7 @@ class _SessionDetailScreenState extends ConsumerState<SessionDetailScreen> {
     final flag = countryToFlag(session.country);
     final isMobile = ref.watch(currentSiteIsMobileProvider);
 
-    return RefreshIndicator(
+    return UncachedRefreshIndicator(
       onRefresh: () =>
           ref.read(sessionDetailControllerProvider(_args).notifier).refresh(),
       child: CustomScrollView(

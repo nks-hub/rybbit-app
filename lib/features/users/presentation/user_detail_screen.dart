@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/utils/formatters.dart';
 import '../data/models.dart';
 import '../data/users_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for user detail, keyed by "siteId:userId".
 final _userDetailProvider =
@@ -101,7 +102,7 @@ class UserDetailScreen extends ConsumerWidget {
             ),
           ),
         ),
-        data: (detail) => RefreshIndicator(
+        data: (detail) => UncachedRefreshIndicator(
           onRefresh: () async {
             ref.invalidate(_userDetailProvider('$siteId:$userId'));
           },

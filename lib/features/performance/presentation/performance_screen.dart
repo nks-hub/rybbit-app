@@ -12,6 +12,7 @@ import '../../../shared/widgets/error_view.dart';
 import '../../../shared/widgets/time_series_chart.dart';
 import '../data/performance_repository.dart';
 import '../data/models.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Web Vital metric definitions with thresholds.
 enum WebVital {
@@ -195,7 +196,7 @@ class PerformanceScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
         ),
       ),
-      body: RefreshIndicator(
+      body: UncachedRefreshIndicator(
         onRefresh: () async {
           ref.invalidate(_perfOverviewProvider(siteId));
           ref.invalidate(_perfTimeSeriesProvider(siteId));

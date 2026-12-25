@@ -7,6 +7,7 @@ import '../../../shared/models/organization.dart';
 import '../../../shared/utils/formatters.dart';
 import '../data/models.dart';
 import '../data/organizations_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for organizations list.
 final _organizationsProvider =
@@ -80,7 +81,7 @@ class OrganizationsScreen extends ConsumerWidget {
             );
           }
 
-          return RefreshIndicator(
+          return UncachedRefreshIndicator(
             onRefresh: () async {
               ref.invalidate(_organizationsProvider);
             },

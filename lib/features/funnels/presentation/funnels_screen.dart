@@ -11,6 +11,7 @@ import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../data/funnels_repository.dart';
 import '../data/models.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for saved funnels list.
 final _funnelsProvider =
@@ -54,7 +55,7 @@ class FunnelsScreen extends ConsumerWidget {
             );
           }
 
-          return RefreshIndicator(
+          return UncachedRefreshIndicator(
             onRefresh: () async {
               ref.invalidate(_funnelsProvider(siteId));
             },

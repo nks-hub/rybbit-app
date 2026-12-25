@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/utils/formatters.dart';
 import '../data/models.dart';
 import '../data/replay_repository.dart';
+import '../../../shared/widgets/uncached_refresh_indicator.dart';
 
 /// Provider for the replay list, keyed by (siteId, page).
 final replayListProvider = FutureProvider.family<ReplayListResult,
@@ -93,7 +94,7 @@ class _ReplayListScreenState extends ConsumerState<ReplayListScreen> {
           return Column(
             children: [
               Expanded(
-                child: RefreshIndicator(
+                child: UncachedRefreshIndicator(
                   onRefresh: () async {
                     ref.invalidate(replayListProvider(
                         (siteId: widget.siteId, page: _currentPage)));
