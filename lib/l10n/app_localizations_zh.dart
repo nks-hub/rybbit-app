@@ -1369,4 +1369,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notSupportedByServer => '此服务器不支持';
+
+  @override
+  String get goalTypeReadOnly => '此类型的目标只能在 Rybbit 控制台中编辑';
 }

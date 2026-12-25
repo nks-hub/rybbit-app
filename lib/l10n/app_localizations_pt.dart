@@ -1385,4 +1385,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notSupportedByServer => 'Não suportado por este servidor';
+
+  @override
+  String get goalTypeReadOnly =>
+      'Este tipo de meta só pode ser editado no painel do Rybbit';
 }

@@ -6,6 +6,9 @@ class Goal {
   final String? eventName;
   final String? eventPropertyKey;
   final String? eventPropertyValue;
+
+  /// The stored config, including keys the app does not edit.
+  final Map<String, dynamic> config;
   final int totalConversions;
   final int totalSessions;
   final double conversionRate;
@@ -18,6 +21,7 @@ class Goal {
     this.eventName,
     this.eventPropertyKey,
     this.eventPropertyValue,
+    this.config = const {},
     this.totalConversions = 0,
     this.totalSessions = 0,
     this.conversionRate = 0,
@@ -27,6 +31,7 @@ class Goal {
     final config = json['config'] as Map<String, dynamic>? ?? {};
 
     return Goal(
+      config: config,
       goalId: (json['goalId'] as num?)?.toInt() ??
           (json['goal_id'] as num?)?.toInt() ??
           0,

@@ -1369,4 +1369,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notSupportedByServer => 'このサーバーは対応していません';
+
+  @override
+  String get goalTypeReadOnly => 'このタイプの目標は Rybbit のダッシュボードでのみ編集できます';
 }

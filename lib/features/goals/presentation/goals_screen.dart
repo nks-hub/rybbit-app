@@ -304,6 +304,11 @@ class _GoalFormDialogState extends State<_GoalFormDialog> {
   final _eventNameController = TextEditingController();
   String _goalType = 'path';
 
+  /// Newer servers have goal types this form cannot edit without losing data.
+  bool get _isReadOnly =>
+      widget.goal != null &&
+      !const {'path', 'event'}.contains(widget.goal!.goalType);
+
   @override
   void initState() {
     super.initState();
@@ -327,6 +332,8 @@ class _GoalFormDialogState extends State<_GoalFormDialog> {
   Widget build(BuildContext context) {
     final isEditing = widget.goal != null;
     final l10n = AppLocalizations.of(context)!;
+
+    if (_isReadOnly) return _buildReadOnly(context, l10n);
 
     return AlertDialog(
       title: Text(isEditing ? l10n.editGoal : l10n.createGoalTitle),
@@ -376,7 +383,11 @@ class _GoalFormDialogState extends State<_GoalFormDialog> {
             final name = _nameController.text.trim();
             if (name.isEmpty) return;
 
-            final config = <String, dynamic>{};
+            // Keys of another goal type would change meaning, so they are
+            // carried over only while the type stays the same.
+            final config = <String, dynamic>{
+              if (widget.goal?.goalType == _goalType) ...widget.goal!.config,
+            };
             if (_goalType == 'path') {
               final path = _pathController.text.trim();
               if (path.isEmpty) return;
@@ -396,6 +407,32 @@ class _GoalFormDialogState extends State<_GoalFormDialog> {
             Navigator.pop(context, body);
           },
           child: Text(isEditing ? l10n.update : l10n.create),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildReadOnly(BuildContext context, AppLocalizations l10n) {
+    final goal = widget.goal!;
+    return AlertDialog(
+      title: Text(goal.name.isEmpty ? goal.goalType : goal.name),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.goalTypeReadOnly),
+            const SizedBox(height: 16),
+            Text('${l10n.type}: ${goal.goalType}'),
+            for (final entry in goal.config.entries)
+              Text('${entry.key}: ${entry.value}'),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.close),
         ),
       ],
     );

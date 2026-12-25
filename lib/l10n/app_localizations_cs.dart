@@ -1391,4 +1391,8 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get notSupportedByServer => 'Tento server to nepodporuje';
+
+  @override
+  String get goalTypeReadOnly =>
+      'Tento typ cíle lze upravit jen ve webovém rozhraní Rybbit';
 }

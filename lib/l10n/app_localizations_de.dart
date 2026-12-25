@@ -1395,4 +1395,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notSupportedByServer => 'Wird von diesem Server nicht unterstützt';
+
+  @override
+  String get goalTypeReadOnly =>
+      'Dieser Zieltyp kann nur im Rybbit-Dashboard bearbeitet werden';
 }

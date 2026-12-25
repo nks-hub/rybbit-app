@@ -723,5 +723,6 @@
   "minScreenviews": "Min. zobrazení obrazovek",
   "appBadge": "Aplikace",
   "eventTypeScreenview": "Zobrazení obrazovky",
-  "notSupportedByServer": "Tento server to nepodporuje"
+  "notSupportedByServer": "Tento server to nepodporuje",
+  "goalTypeReadOnly": "Tento typ cíle lze upravit jen ve webovém rozhraní Rybbit"
 }

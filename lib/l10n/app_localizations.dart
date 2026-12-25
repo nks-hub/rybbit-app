@@ -2653,6 +2653,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not supported by this server'**
   String get notSupportedByServer;
+
+  /// No description provided for @goalTypeReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal type can only be edited in the Rybbit dashboard'**
+  String get goalTypeReadOnly;
 }
 
 class _AppLocalizationsDelegate

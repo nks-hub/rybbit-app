@@ -1369,4 +1369,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notSupportedByServer => '이 서버에서는 지원되지 않습니다';
+
+  @override
+  String get goalTypeReadOnly => '이 유형의 목표는 Rybbit 대시보드에서만 편집할 수 있습니다';
 }

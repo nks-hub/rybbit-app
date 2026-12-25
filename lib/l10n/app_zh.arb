@@ -723,5 +723,6 @@
   "deviceModel": "设备型号",
   "sdkInfo": "设备信息",
   "eventTypeScreenview": "屏幕浏览",
-  "notSupportedByServer": "此服务器不支持"
+  "notSupportedByServer": "此服务器不支持",
+  "goalTypeReadOnly": "此类型的目标只能在 Rybbit 控制台中编辑"
 }

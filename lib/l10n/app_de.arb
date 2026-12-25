@@ -723,5 +723,6 @@
   "deviceModel": "Gerätemodell",
   "sdkInfo": "Geräteinformationen",
   "eventTypeScreenview": "Bildschirmaufruf",
-  "notSupportedByServer": "Wird von diesem Server nicht unterstützt"
+  "notSupportedByServer": "Wird von diesem Server nicht unterstützt",
+  "goalTypeReadOnly": "Dieser Zieltyp kann nur im Rybbit-Dashboard bearbeitet werden"
 }

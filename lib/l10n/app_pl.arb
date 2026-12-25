@@ -723,5 +723,6 @@
   "deviceModel": "Model urządzenia",
   "sdkInfo": "Informacje o urządzeniu",
   "eventTypeScreenview": "Wyświetlenie ekranu",
-  "notSupportedByServer": "Ten serwer tego nie obsługuje"
+  "notSupportedByServer": "Ten serwer tego nie obsługuje",
+  "goalTypeReadOnly": "Ten typ celu można edytować tylko w panelu Rybbit"
 }

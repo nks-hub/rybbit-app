@@ -723,5 +723,6 @@
   "deviceModel": "デバイスモデル",
   "sdkInfo": "デバイス情報",
   "eventTypeScreenview": "スクリーンビュー",
-  "notSupportedByServer": "このサーバーは対応していません"
+  "notSupportedByServer": "このサーバーは対応していません",
+  "goalTypeReadOnly": "このタイプの目標は Rybbit のダッシュボードでのみ編集できます"
 }

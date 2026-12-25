@@ -723,5 +723,6 @@
   "deviceModel": "Modelo de dispositivo",
   "sdkInfo": "Información del dispositivo",
   "eventTypeScreenview": "Vista de pantalla",
-  "notSupportedByServer": "Este servidor no lo admite"
+  "notSupportedByServer": "Este servidor no lo admite",
+  "goalTypeReadOnly": "Este tipo de objetivo solo se puede editar en el panel de Rybbit"
 }

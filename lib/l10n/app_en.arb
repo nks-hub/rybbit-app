@@ -519,5 +519,6 @@
   "minScreenviews": "Min Screenviews",
   "appBadge": "App",
   "eventTypeScreenview": "Screenview",
-  "notSupportedByServer": "Not supported by this server"
+  "notSupportedByServer": "Not supported by this server",
+  "goalTypeReadOnly": "This goal type can only be edited in the Rybbit dashboard"
 }

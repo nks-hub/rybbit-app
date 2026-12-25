@@ -1375,4 +1375,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notSupportedByServer => 'Not supported by this server';
+
+  @override
+  String get goalTypeReadOnly =>
+      'This goal type can only be edited in the Rybbit dashboard';
 }

@@ -723,5 +723,6 @@
   "deviceModel": "Modelo do dispositivo",
   "sdkInfo": "Informações do dispositivo",
   "eventTypeScreenview": "Visualização de tela",
-  "notSupportedByServer": "Não suportado por este servidor"
+  "notSupportedByServer": "Não suportado por este servidor",
+  "goalTypeReadOnly": "Este tipo de meta só pode ser editado no painel do Rybbit"
 }

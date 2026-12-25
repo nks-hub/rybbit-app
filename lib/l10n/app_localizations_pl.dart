@@ -1387,4 +1387,8 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notSupportedByServer => 'Ten serwer tego nie obsługuje';
+
+  @override
+  String get goalTypeReadOnly =>
+      'Ten typ celu można edytować tylko w panelu Rybbit';
 }
