@@ -6,6 +6,7 @@ import '../../../core/config/app_config.dart';
 import '../../../core/network/cache_interceptor.dart';
 import '../../../core/network/dio_provider.dart';
 import '../../../core/storage/storage_service.dart';
+import '../../metrics/application/optional_dimensions.dart';
 import '../data/auth_repository.dart';
 import '../../../shared/models/user.dart';
 
@@ -293,6 +294,7 @@ class AuthController extends Notifier<AuthState> {
     // Cached answers are keyed by URL only, so they would also satisfy the
     // API key check of whoever signs in next.
     ref.read(cacheInterceptorProvider).invalidate();
+    ref.invalidate(missingDimensionsProvider);
     _failedAttempts = 0;
     _lockoutUntil = null;
     ref.read(appConfigNotifierProvider.notifier).clear();

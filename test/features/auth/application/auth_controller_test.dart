@@ -8,6 +8,7 @@ import 'package:rybbit_unofficial/core/network/dio_provider.dart';
 import 'package:rybbit_unofficial/core/storage/storage_service.dart';
 import 'package:rybbit_unofficial/features/auth/application/auth_controller.dart';
 import 'package:rybbit_unofficial/features/auth/data/auth_repository.dart';
+import 'package:rybbit_unofficial/features/metrics/application/optional_dimensions.dart';
 
 import '../../../mocks/counting_adapter.dart';
 import '../../../mocks/mock_storage_service.dart';
@@ -459,6 +460,20 @@ void main() {
       await dio.get<dynamic>('/api/organizations');
 
       expect(adapter.gets, 2);
+    });
+  });
+
+  group('AuthController.logout and optional dimensions', () {
+    test('signing out forgets which dimensions the server lacked', () async {
+      container = _makeContainer(mockRepo, mockStorage);
+      when(() => mockRepo.logout()).thenAnswer((_) async {});
+      container
+          .read(missingDimensionsProvider.notifier)
+          .add('https://rybbit.example.com', OptionalDimensions.app);
+
+      await container.read(authControllerProvider.notifier).logout();
+
+      expect(container.read(missingDimensionsProvider), isEmpty);
     });
   });
 

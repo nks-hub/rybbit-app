@@ -68,6 +68,9 @@ class MetricsController
     with PaginatedNotifierMixin<MetricsState, MetricItem> {
   late final MetricsKey _key;
   static const int _pageSize = 20;
+
+  /// A dimension every Rybbit version has.
+  static const _controlParameter = 'browser';
   CancelToken? _cancelToken;
 
   @override
@@ -159,16 +162,16 @@ class MetricsController
       'page': page.toString(),
     };
 
-    final MetricResponse response;
-    try {
-      response = await repo.getMetric(key.siteId, key.parameter, params,
-          cancelToken: token);
-    } on DioException catch (e) {
-      final status = e.response?.statusCode;
-      if (group == null || (status != 400 && status != 500)) rethrow;
+    Future<MetricResponse> ask(String parameter) =>
+        repo.getMetric(key.siteId, parameter, params, cancelToken: token);
+
+    final response = group == null
+        ? await ask(key.parameter)
+        : await _answerUnlessMissing(ask, key.parameter);
+    if (response == null) {
       ref
           .read(missingDimensionsProvider.notifier)
-          .add(ref.read(appConfigNotifierProvider).baseUrl, group);
+          .add(ref.read(appConfigNotifierProvider).baseUrl, group!);
       if (group == OptionalDimensions.app) {
         ref.read(filterControllerProvider.notifier).removeParameters(
             {FilterParameter.appVersion, FilterParameter.deviceModel});
@@ -183,6 +186,34 @@ class MetricsController
       hasMore: response.data.length >= _pageSize,
     );
   }
+
+  /// Answers about an optional dimension, or null when the server lacks it.
+  ///
+  /// A server without the dimension answers 400 or 500, and so does one that
+  /// is failing. Only a server that answers the same question about
+  /// [_controlParameter] and then rejects [parameter] again lacks it.
+  Future<MetricResponse?> _answerUnlessMissing(
+    Future<MetricResponse> Function(String parameter) ask,
+    String parameter,
+  ) async {
+    try {
+      return await ask(parameter);
+    } on DioException catch (e) {
+      if (!_isRejection(e)) rethrow;
+    }
+    // A cached answer would vouch for a server that has since gone down.
+    ref.read(cacheInterceptorProvider).invalidate();
+    await ask(_controlParameter);
+    try {
+      return await ask(parameter);
+    } on DioException catch (e) {
+      if (!_isRejection(e)) rethrow;
+      return null;
+    }
+  }
+
+  static bool _isRejection(DioException e) =>
+      const {400, 500}.contains(e.response?.statusCode);
 
   Future<void> refresh() async {
     ref.read(cacheInterceptorProvider).invalidate();

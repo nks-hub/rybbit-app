@@ -1,9 +1,13 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:rybbit_unofficial/core/config/app_config.dart';
+import 'package:rybbit_unofficial/core/network/cache_interceptor.dart';
 import 'package:rybbit_unofficial/core/state/current_site_provider.dart';
 import 'package:rybbit_unofficial/core/state/filter_controller.dart';
 import 'package:rybbit_unofficial/core/storage/storage_service.dart';
@@ -36,6 +40,32 @@ DioException _status(int code) => DioException(
       response: Response(statusCode: code, requestOptions: RequestOptions(path: '')),
       type: DioExceptionType.badResponse,
     );
+
+/// Answers every metric request with an empty list until [failing] is set.
+class _Server implements HttpClientAdapter {
+  bool failing = false;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async =>
+      ResponseBody.fromString(
+        jsonEncode(failing
+            ? {'error': 'Failed to fetch'}
+            : {
+                'data': {'data': <Object>[], 'totalCount': 0},
+              }),
+        failing ? 500 : 200,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+
+  @override
+  void close({bool force = false}) {}
+}
 
 MockStorageService _storage() {
   final storage = MockStorageService();
@@ -74,6 +104,9 @@ void main() {
     }
   }
 
+  // The server answers about browsers unless a test says otherwise.
+  setUp(() => stubMetric('browser'));
+
   Future<MetricsState> load(ProviderContainer c, String parameter) {
     final provider = metricsControllerProvider(
         MetricsKey(siteId: '1', parameter: parameter));
@@ -98,6 +131,57 @@ void main() {
       expect(filters.state, [_countryFilter]);
     });
   }
+
+  test('a server failing on every dimension keeps its app dimensions',
+      () async {
+    stubMetric('app_version', status: 500);
+    stubMetric('browser', status: 500);
+    final c = container();
+    final filters = c.read(filterControllerProvider.notifier)
+      ..addFilter(_appFilter);
+
+    await expectLater(load(c, 'app_version'), throwsA(isA<DioException>()));
+    expect(c.read(appDimensionsSupportedProvider), isTrue);
+    expect(filters.state, [_appFilter]);
+  });
+
+  test('one failed answer about app_version does not hide the dimension',
+      () async {
+    var asked = 0;
+    when(() => repo.getMetric(any(), 'app_version', any(),
+            cancelToken: any(named: 'cancelToken')))
+        .thenAnswer((_) async => asked++ == 0
+            ? throw _status(500)
+            : const MetricResponse(data: []));
+    final c = container();
+
+    final state = await load(c, 'app_version');
+
+    expect(state.unsupported, isFalse);
+    expect(c.read(appDimensionsSupportedProvider), isTrue);
+  });
+
+  test('a cached answer about browsers does not vouch for a failing server',
+      () async {
+    final server = _Server();
+    final c = ProviderContainer(
+      overrides: [
+        analyticsRepositoryProvider.overrideWith((ref) => AnalyticsRepository(
+            Dio(BaseOptions(baseUrl: 'https://rybbit.example.com'))
+              ..httpClientAdapter = server
+              ..interceptors.add(ref.watch(cacheInterceptorProvider)))),
+        storageServiceProvider.overrideWithValue(_storage()),
+      ],
+      retry: (_, _) => null,
+    );
+    addTearDown(c.dispose);
+
+    await load(c, 'browser');
+    server.failing = true;
+
+    await expectLater(load(c, 'app_version'), throwsA(isA<DioException>()));
+    expect(c.read(appDimensionsSupportedProvider), isTrue);
+  });
 
   test('support is remembered per server', () async {
     stubMetric('device_model', status: 500);
